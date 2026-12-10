@@ -1,0 +1,125 @@
+# The `spine` command-line tool
+
+```text
+spine [-f table|json] <command>
+```
+
+| Command | What it does |
+| --- | --- |
+| `spine auth login` | Store an API key on this machine |
+| `spine auth logout [--revoke]` | Remove the stored key |
+| `spine auth status` | Check that a key is available and that the server accepts it |
+| `spine auth whoami` | Show the user and organization of the active key |
+| `spine billing balance` | Show the prepaid balance |
+| `spine billing prices` | Show the price of each GPU type per GPU-hour |
+| `spine billing usage START END [--csv PATH]` | Show GPU usage and its cost by the hour |
+| `spine version` | Show the tool's version |
+
+`spine <command> --help` describes each one. Install it with the script in
+the [quickstart](quickstart.md#2-install-the-command-line-tool).
+
+The `checkpoint` and `session` commands and `billing checkpoint-storage` are
+in the tool already, but they need the training side of the API, which is
+not served yet. Until it is, they answer "Not found" and say why.
+
+## Signing in and out
+
+`spine auth login` prints a link to the console page that creates a key
+named after your machine, then reads the key: hidden when typed at a
+terminal, one line from standard input otherwise. That makes it scriptable:
+
+```sh
+printf '%s\n' "$MY_KEY" | spine auth login
+```
+
+The key is checked with the server before it is stored. If a key is stored
+already, `login` refuses; run `spine auth logout` first.
+
+`spine auth logout` removes the key from this machine only. The key stays
+valid, and the command prints where to revoke it. `spine auth logout --revoke`
+also revokes it on the server, for every machine that uses it.
+
+`spine auth status` is the one to use in scripts: it exits with an error
+when no key is available or the server rejects it.
+
+```text
+$ spine auth status
+Credentials available: yes
+Spine accessible: yes
+```
+
+## Which key is used
+
+1. `SPINE_API_KEY`, if set.
+2. Otherwise the default key in `~/.spine/credentials.json`, written by
+   `spine auth login`.
+
+The file holds named keys and which one is the default. Its folder is
+readable only by you (mode 700, the file 600). The Python SDK reads the same
+file, so one login serves both.
+
+## Billing
+
+There are no plans. Usage is charged by the GPU-hour, in US dollars, against
+a prepaid balance.
+
+```sh
+spine billing balance
+spine billing prices
+```
+
+`billing prices` lists a GPU type once it has a price. While no price is
+published the list is empty, and nothing can be charged.
+
+`billing usage` takes a window of at most 14 days. Both ends are UTC and must
+lie on an hour boundary; a bare date means midnight UTC.
+
+```sh
+spine billing usage 2026-12-01 2026-12-08
+spine billing usage 2026-12-01T06:00:00Z 2026-12-01T18:00:00Z
+spine billing usage 2026-12-01 2026-12-08 --csv usage.csv
+```
+
+There is one row per hour, kind of work, GPU type, base model, session and
+user, with GPU-hours, the price in force and the cost. The table shows the
+main columns and a total; the CSV file and the JSON output carry every field.
+
+## Output for scripts
+
+`-f json` prints the server's answer as JSON instead of a table:
+
+```sh
+spine -f json auth whoami
+spine -f json billing balance | python3 -c 'import json,sys; print(json.load(sys.stdin)["balance_micros"])'
+```
+
+Money comes twice in JSON: as an integer of micro-dollars (millionths of a
+dollar, exact) and as a decimal string. Add up the integers.
+
+Results go to standard output; prompts, progress and errors go to standard
+error.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Success |
+| `1` | The command failed |
+| `2` | Wrong usage |
+| `130` | A prompt was interrupted |
+
+## Environment
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `SPINE_API_KEY` | none | API key to use; takes precedence over the stored key |
+| `SPINE_BASE_URL` | `https://api.mythein.com` | Base URL of the API |
+| `SPINE_CONSOLE_URL` | `https://mythein.com` | Base URL of the console, for the links the tool prints |
+| `SPINE_CREDENTIALS_FILE` | `~/.spine/credentials.json` | Where stored keys live |
+
+An empty variable counts as unset. The tool refuses to send a key over plain
+HTTP to another machine and never follows a redirect with it.
+
+## Updating and removing
+
+Run the install script again to update. To remove the tool, delete
+`~/.local/bin/spine`; `spine auth logout` beforehand removes the stored key,
+or delete `~/.spine`.

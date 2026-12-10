@@ -1,0 +1,110 @@
+# The Python SDK
+
+```sh
+pip install "git+https://github.com/mythein/spine.git#subdirectory=sdk"
+```
+
+Python 3.9 or newer; no dependencies. The package is `mythein-spine` and is
+imported as `spine`. It is not on PyPI yet.
+
+Today the SDK covers the account side of the API. Training and sampling
+clients will come with the training side of the API.
+
+## A client
+
+```python
+import spine
+
+client = spine.Client()
+```
+
+With no arguments the client uses the same key and address as the
+command-line tool: `SPINE_API_KEY` if set, otherwise the key that
+`spine auth login` stored. Pass either explicitly to override:
+
+```python
+client = spine.Client(api_key="mth_...", base_url="https://api.mythein.com", timeout=30.0)
+```
+
+Creating a client makes no request. It raises `spine.SpineError` when no key
+is available.
+
+## Who am I
+
+```python
+me = client.whoami()
+me.email, me.user_id, me.org_name, me.org_id
+```
+
+The quickest check that a key works.
+`client.api_key_info()` returns the server's record of the key itself: its
+id, name and note, never the key.
+
+## Balance and prices
+
+```python
+balance = client.balance()
+balance.usd        # Decimal("12.5")
+balance.micros     # 12500000, millionths of a dollar
+balance.currency   # "USD"
+
+for price in client.prices():
+    print(price.gpu_type, price.usd_per_gpu_hour, price.active)
+```
+
+Amounts are exact: integers of micro-dollars from the server, and `Decimal`
+for dollars. `prices()` is an empty list while no price is published.
+
+## Usage
+
+```python
+from datetime import datetime, timedelta, timezone
+
+end = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+rows = client.usage(end - timedelta(days=7), end)
+
+for row in rows:
+    print(row["hour"], row["gpu_type"], row["gpu_hours"], row["cost_usd"])
+```
+
+Both ends must lie on a UTC hour boundary and be at most 14 days apart.
+They can be timezone-aware `datetime`s, `date`s (midnight UTC) or strings
+such as `"2026-12-01T00:00:00Z"`. Each row is a dictionary as the server
+sends it: the hour, the kind of work, the GPU type, the base model, the
+session, the user, GPU time and cost (`cost_micros` exact, `cost_usd` as a
+string).
+
+## Errors
+
+```python
+try:
+    client.whoami()
+except spine.AuthenticationError:
+    print("The key is wrong or was revoked.")
+except spine.APIError as error:
+    print(error.status, error.detail)
+```
+
+| Error | When |
+| --- | --- |
+| `spine.SpineError` | Base class. Also: no key available, or an unusable base URL. |
+| `spine.APIError` | A request failed. `.status` is the HTTP status (or `None` when the server could not be reached); `.detail` is the server's message. |
+| `spine.AuthenticationError` | The server rejected the key (a kind of `APIError`, status 401). |
+
+## Credentials without a request
+
+```python
+spine.has_credentials()     # True if a key is available
+spine.resolve_api_key()     # the key to use, or raises spine.SpineError
+spine.resolve_base_url()    # "https://api.mythein.com" unless overridden
+
+store = spine.CredentialStore()   # the file `spine auth login` writes
+store.default_key()               # a spine.StoredKey, or None
+```
+
+## Safety
+
+The client sends the key only to the configured address, refuses plain HTTP
+to another machine, and never follows a redirect. The key does not appear in
+`repr(client)`. Keep keys out of source code: use `spine auth login` on your
+own machine and `SPINE_API_KEY` on servers.

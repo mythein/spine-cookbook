@@ -74,6 +74,21 @@ sends it: the hour, the kind of work, the GPU type, the base model, the
 session, the user, GPU time and cost (`cost_micros` exact, `cost_usd` as a
 string).
 
+## Models and serving
+
+```python
+client.models()                      # the models your runs trained
+client.models(served=True)           # those that are served now
+client.serve_model(model_id)         # turn serving on
+client.decide(model_id, state)       # a decision for a state
+client.ask(model_id, "…")            # a question in words
+client.stop_model(model_id)          # turn serving off; the model is kept
+client.openai_base_url               # base_url for an OpenAI client
+```
+
+[Serving a model](serving.md) walks through each of these and what the
+answers hold.
+
 ## Errors
 
 ```python

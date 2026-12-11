@@ -13,12 +13,18 @@ spine [-f table|json] <command>
 | `spine billing balance` | Show the prepaid balance |
 | `spine billing prices` | Show the price of each GPU type per GPU-hour |
 | `spine billing usage START END [--csv PATH]` | Show GPU usage and its cost by the hour |
+| `spine model list [--served]` | Show the models your runs trained, or only those served now |
+| `spine model serve MODEL_ID` / `stop MODEL_ID` | Turn serving on and off ([Serving a model](serving.md)) |
+| `spine model use MODEL_ID` | Show how to call a model from your own code |
+| `spine model decide MODEL_ID --state …` | Ask a served model for a decision |
+| `spine model ask MODEL_ID QUESTION` | Ask a served model a question in words |
 | `spine version` | Show the tool's version |
 
 `spine <command> --help` describes each one. Install it with the script in
 the [quickstart](quickstart.md#2-install-the-command-line-tool).
 
-The `checkpoint` and `session` commands and `billing checkpoint-storage` are
+The `model` commands are in `spine` 0.3.0 and later; turning a model on
+waits for serving to open. The `checkpoint` and `session` commands and `billing checkpoint-storage` are
 in the tool already, but they need the training side of the API, which is
 not served yet. Until it is, they answer "Not found" and say why.
 

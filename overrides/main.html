@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{#- The home page is the site itself: its tab reads the site's name and what it is, once. -#}
+{% block htmltitle %}
+  {% if page and page.file.src_uri == "index.md" %}
+    <title>{{ config.site_name }}: guides and examples for the Training Spine API</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {% set title = config.site_name if page and page.file.src_uri == "index.md" else (page.title ~ " - " ~ config.site_name if page and page.title else config.site_name) %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ title | striptags }}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  {% if page and page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+{% endblock %}

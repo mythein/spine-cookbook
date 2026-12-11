@@ -59,9 +59,12 @@ nav:
 plugins:
   - search:
       lang: en
-  # Fonts are fetched once at build time and served from this site: a reader's browser asks
-  # no one else for anything.
-  - privacy
+  # Fonts are fetched once at build time and served from this site. The one thing a reader's
+  # browser asks someone else for is Google Tag Manager (overrides/main.html), which must come
+  # from Google to work.
+  - privacy:
+      assets_exclude:
+        - www.googletagmanager.com/*
 
 hooks:
   - hooks/markdown_source.py

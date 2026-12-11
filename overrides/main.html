@@ -16,4 +16,11 @@
   <meta property="og:title" content="{{ title | striptags }}">
   <meta property="og:description" content="{{ config.site_description }}">
   {% if page and page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+  {#- Google Tag Manager, container GTM-WRGKNC8H (the admin, 2026-12-11). -#}
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WRGKNC8H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 {% endblock %}

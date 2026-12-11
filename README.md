@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+  <img src=".github/assets/banner-light.png" width="100%" alt="Spine Cookbook: guides and examples for training and serving with Spine. A print of a mountain with several ways up to a flag on its summit.">
+</picture>
+
 # Spine cookbook
 
 Guides and examples for the Training Spine API by [Mythein](https://mythein.com):

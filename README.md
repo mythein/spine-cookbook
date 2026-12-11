@@ -4,6 +4,10 @@ Guides and examples for the Training Spine API by [Mythein](https://mythein.com)
 the `spine` command-line tool and the Python SDK. The tool and the SDK
 themselves live in [mythein/spine](https://github.com/mythein/spine).
 
+Read it as a site at **[cookbook.mythein.com](https://cookbook.mythein.com)**:
+the same pages with search, a dark mode and the Markdown of every page one
+click away.
+
 ## Where things stand
 
 Training runs and serving are not open yet. Today an account gives you API
@@ -33,6 +37,21 @@ Run one after the quickstart:
 ```sh
 python examples/first_connection.py
 ```
+
+## The site
+
+The pages in `docs/` are built into [cookbook.mythein.com](https://cookbook.mythein.com)
+with Material for MkDocs on every push to `main` (`.github/workflows/docs.yml`).
+To see a change before it is pushed:
+
+```sh
+pip install -r requirements-docs.txt
+mkdocs serve
+```
+
+`mkdocs build --strict` fails on a broken link. A page is listed in
+`mkdocs.yml`; an example file is shown on the examples page with a line
+`{{ example: examples/<file> }}`.
 
 ## Getting help
 

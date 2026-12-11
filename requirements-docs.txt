@@ -1,0 +1,3 @@
+# What builds the site (mkdocs.yml). Pinned, so a build today and a build next month agree.
+mkdocs==1.6.1
+mkdocs-material==9.8.2

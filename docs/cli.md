@@ -149,6 +149,11 @@ places the run) and `cpu`. A run that must train on a GPU (`--device cuda`) is n
 and the platform refuses it. See [the SDK example](sdk.md#start-a-training-run) for the
 result fields.
 
+The platform builds each task's practice environment from your data and instructions, and
+also checks that the environment can run on GPUs. When that check finds a problem, the
+environment is corrected before training; if it still cannot run on GPUs, the run plays its
+practice episodes on CPUs, and the model trains as usual.
+
 `--precision` sets the numbers the model trains in: `fp32` (the default), `bf16` or `fp64`.
 `bf16` is mixed precision: the network's products run in bfloat16 on a GPU's tensor cores,
 while the weights, the optimizer's state, the rewards and returns and the probabilities stay in

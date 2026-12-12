@@ -80,7 +80,8 @@ string).
 client.models()                      # the models your runs trained
 client.models(served=True)           # those that are served now
 client.serve_model(model_id)         # turn serving on
-client.decide(model_id, state)       # a decision for a state
+client.decide(model_id, state)       # a decision for a state; search_budget_ms=0 is the fastest
+client.report_outcome(decision_id, reward=-2)  # what happened after it
 client.ask(model_id, "…")            # a question in words
 client.stop_model(model_id)          # turn serving off; the model is kept
 client.openai_base_url               # base_url for an OpenAI client
@@ -144,4 +145,11 @@ its default learning rule is V-trace. PPO is a synchronous comparison and MCTS a
 for tasks where looking ahead decides the outcome. The run's top-level fields record what was
 asked for. A finished run reports the device it trained on in `result.device`, and the
 algorithm in `result.algorithm` when you chose one. Time on the CPU counts toward the run's
-time limit and adds no GPU-hours. See [the command-line example](cli.md#training-a-task).
+time limit and adds no GPU-hours: a run on the CPU reports `result.cpu_hours` and a
+`result.gpu_hours` of 0, a run on a GPU its `result.gpu_hours`. See
+[the command-line example](cli.md#training-a-task).
+
+`optimizer` accepts `auto`, `adam`, `adamw` and `muon`. With `auto` the platform uses Adam.
+AdamW adds weight decay. Muon orthogonalizes the steps of the weight matrices between hidden
+layers and suits networks with two or more hidden layers trained over many iterations. A
+finished run reports the optimizer in `result.optimizer` when you chose one.

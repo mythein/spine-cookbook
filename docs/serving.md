@@ -66,7 +66,8 @@ another.
 ## 3. Ask for a decision
 
 This is the route for software. You send a state and get the action the
-model would take.
+model would take. **A decision never calls a language model**: it is the
+model's own answer, in milliseconds.
 
 ```sh
 spine model decide MODEL_ID --state '{"stock": 4, "day": 2}'
@@ -80,6 +81,9 @@ answer["action"]          # what to do, in the model's decision form
 answer["confidence"]      # 0 to 1
 answer["alternatives"]    # the other actions it weighed, each with a probability
 answer["value"]           # the outcome it expects
+answer["policy_top"]      # the actions it weighed most, best first, each with a probability
+answer["decision_id"]     # to report the outcome against
+answer["search_stats"]    # simulations, depth, time_ms and backend: how it was found
 ```
 
 Over HTTP, with any language:
@@ -94,14 +98,33 @@ curl https://api.mythein.com/v1/models/MODEL_ID/decide \
 ```json
 {
   "model": "MODEL_ID",
+  "decision_id": "7d3c9a52-1f0e-4c6b-9a5e-2b8d4f1e6a90",
   "action": {"order_cases": 3},
   "confidence": 0.82,
   "alternatives": [
     {"action": {"order_cases": 3}, "probability": 0.82},
     {"action": {"order_cases": 2}, "probability": 0.11}
   ],
-  "value": -1.4
+  "policy_top": [
+    {"action": {"order_cases": 3}, "probability": 0.82},
+    {"action": {"order_cases": 2}, "probability": 0.11}
+  ],
+  "value": -1.4,
+  "search_stats": {"simulations": 64, "depth": 9, "time_ms": 12.4, "backend": "cpu"}
 }
+```
+
+**The fastest answer.** `search_budget_ms` is how long the model may look
+ahead before it answers, from 0 to 10000. With `0` the model answers from its
+network alone, which is the fastest decision; without it, the model searches
+as it was trained to.
+
+```sh
+spine model decide MODEL_ID --state @state.json --search-budget-ms 0
+```
+
+```python
+client.decide(model_id, state, search_budget_ms=0)
 ```
 
 **Comparing with what you do today.** Send `taken` beside the state, the
@@ -113,8 +136,29 @@ before you act on it.
 spine model decide MODEL_ID --state @state.json --taken '{"order_cases": 0}'
 ```
 
-The request takes a state and, if you like, `taken`. Nothing else: there are
-no settings to tune on a request.
+The request takes a state and, if you like, `taken` and `search_budget_ms`.
+Nothing else.
+
+**Reporting what happened.** When you know how a decision turned out, send
+its outcome: the reward it earned, in the units the task is scored in, what
+happened in your own form (any JSON), or both. One outcome a decision. They
+are kept with the decision, in your organization only, to watch whether the
+model still fits your world and to train the next one.
+
+```sh
+spine model outcome DECISION_ID --reward -2 --outcome '{"late_deliveries": 2}'
+```
+
+```python
+client.report_outcome(answer["decision_id"], reward=-2, outcome={"late_deliveries": 2})
+```
+
+```sh
+curl https://api.mythein.com/v1/outcomes \
+  -H "Authorization: Bearer $SPINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"decision_id": "7d3c9a52-1f0e-4c6b-9a5e-2b8d4f1e6a90", "reward": -2}'
+```
 
 ## 4. Ask a question in words
 

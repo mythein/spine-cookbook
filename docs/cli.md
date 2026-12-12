@@ -17,7 +17,8 @@ spine [-f table|json] <command>
 | `spine model list [--served]` | Show the models your runs trained, or only those served now |
 | `spine model serve MODEL_ID` / `stop MODEL_ID` | Turn serving on and off ([Serving a model](serving.md)) |
 | `spine model use MODEL_ID` | Show how to call a model from your own code |
-| `spine model decide MODEL_ID --state …` | Ask a served model for a decision |
+| `spine model decide MODEL_ID --state …` | Ask a served model for a decision (`--search-budget-ms 0`: the fastest answer) |
+| `spine model outcome DECISION_ID --reward …` | Report what happened after a decision |
 | `spine model ask MODEL_ID QUESTION` | Ask a served model a question in words |
 | `spine version` | Show the tool's version |
 
@@ -141,7 +142,9 @@ spine run start TASK_ID --max-gpu-hours 0.5 --algorithm mcts --watch
 ```
 
 This requires training access. `--algorithm` takes `auto` (the default: the platform
-chooses), `vtrace`, `ppo` and `mcts`. `--device` takes `auto` (the default: the platform
+chooses), `vtrace`, `ppo` and `mcts`. `--optimizer` takes `auto` (the default: Adam),
+`adam`, `adamw` and `muon`; Muon is for networks with two or more hidden layers and runs of
+many iterations. `--device` takes `auto` (the default: the platform
 places the run) and `cpu`. A run that must train on a GPU (`--device cuda`) is not open yet,
 and the platform refuses it. See [the SDK example](sdk.md#start-a-training-run) for the
 result fields.

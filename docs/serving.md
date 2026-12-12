@@ -63,6 +63,34 @@ client.models(served=True)                      # the models that are on
 An organization can have two models served at once. Turn one off to serve
 another.
 
+### The numbers it answers in
+
+A model is served in fp32 unless you ask for another precision when you turn it on:
+
+```sh
+spine model serve MODEL_ID --precision bf16
+spine model serve MODEL_ID --precision nvfp4
+spine model serve MODEL_ID --precision nvfp4 --nvfp4-activations
+```
+
+```python
+client.serve_model(model_id, precision="nvfp4")
+client.model(model_id)["serving"]["precision"]   # "nvfp4"
+```
+
+- `fp32`, the default, answers with the model's own weights.
+- `bf16` computes in bfloat16, which is faster on GPUs.
+- `nvfp4` quantizes the weights between the model's hidden layers to 4-bit numbers when it is
+  loaded: each group of 16 values shares one scale, and the whole matrix has one more. The
+  first layer and the output layers keep fp32. It needs a model with two or more hidden layers
+  and a GPU with FP4 tensor cores, and the model waits as `Starting` until one is free. With
+  `--nvfp4-activations` those layers' inputs are 4-bit too.
+
+The stored model is the same in every precision, so you can serve it one way and then another.
+To change how a served model answers, turn it off and serve it again. A 4-bit model can choose
+a different action from the fp32 one for a few states, so compare the two on your own states
+before you switch.
+
 ## 3. Ask for a decision
 
 This is the route for software. You send a state and get the action the

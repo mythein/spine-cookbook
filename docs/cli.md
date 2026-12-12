@@ -148,3 +148,16 @@ many iterations. `--device` takes `auto` (the default: the platform
 places the run) and `cpu`. A run that must train on a GPU (`--device cuda`) is not open yet,
 and the platform refuses it. See [the SDK example](sdk.md#start-a-training-run) for the
 result fields.
+
+`--precision` sets the numbers the model trains in: `fp32` (the default), `bf16` or `fp64`.
+`bf16` is mixed precision: the network's products run in bfloat16 on a GPU's tensor cores,
+while the weights, the optimizer's state, the rewards and returns and the probabilities stay in
+fp32. On the CPU a `bf16` run trains in fp32, and `spine run info` says so ("Trained in").
+`fp64` is the reference, for checking results; it is slow on GPUs. `--rollout-precision nvfp4`
+plays the practice episodes in 4-bit numbers (NVFP4) on GPUs with FP4 tensor cores, while the
+model still learns in its own precision; it needs a network with two or more hidden layers. It goes with `vtrace` and with `auto`, not with
+`ppo` (which learns only from its current weights) nor with `fp64`.
+
+```sh
+spine run start TASK_ID --max-gpu-hours 0.5 --precision bf16
+```

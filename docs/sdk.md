@@ -153,3 +153,14 @@ time limit and adds no GPU-hours: a run on the CPU reports `result.cpu_hours` an
 AdamW adds weight decay. Muon orthogonalizes the steps of the weight matrices between hidden
 layers and suits networks with two or more hidden layers trained over many iterations. A
 finished run reports the optimizer in `result.optimizer` when you chose one.
+
+`precision` accepts `auto` (fp32), `fp32`, `bf16` and `fp64`, and `rollout_precision` accepts
+`auto` and `nvfp4`. `bf16` is mixed precision on a GPU's tensor cores; the weights and the
+optimizer's state stay in fp32, and on the CPU the run trains in fp32. `fp64` is the reference.
+`nvfp4` plays the practice episodes in 4 bits on GPUs with FP4 tensor cores, for networks with
+two or more hidden layers; it goes with `vtrace` and `auto`, not with `ppo` nor `fp64`. A finished run reports `result.precision` (what
+it trained in) and `result.rollout_precision` when you chose them.
+
+```python
+client.start_run(task_id, 0.5, precision="bf16", rollout_precision="nvfp4")
+```

@@ -7,8 +7,8 @@ pip install "git+https://github.com/mythein/spine.git#subdirectory=sdk"
 Python 3.9 or newer; no dependencies. The package is `mythein-spine` and is
 imported as `spine`. It is not on PyPI yet.
 
-Today the SDK covers the account side of the API. Training and sampling
-clients will come with the training side of the API.
+Training runs require an organization with training enabled. The device and algorithm
+options below require matching versions of the client, API and worker.
 
 ## A client
 
@@ -123,3 +123,27 @@ The client sends the key only to the configured address, refuses plain HTTP
 to another machine, and never follows a redirect. The key does not appear in
 `repr(client)`. Keep keys out of source code: use `spine auth login` on your
 own machine and `SPINE_API_KEY` on servers.
+
+## Start a training run
+
+Use the ID of an existing task. Check availability first. Starting a run authorizes work
+within the supplied budget.
+
+```python
+if client.training_open():
+    run = client.start_run(task_id, "0.5", device="auto", algorithm="vtrace")
+    finished = client.wait_run(run["id"])
+    print(finished["status"], finished.get("result"))
+```
+
+`device` accepts `auto`, `cpu` and `cuda`. The default `auto` considers the task, the worker's
+hardware and the exact version of its simulator. Set `cuda` to require a GPU. An explicit
+request can wait in the queue until a compatible worker is available. Training fails if
+the checked source cannot use its compiled GPU implementation.
+
+`algorithm` accepts `auto`, `vtrace`, `ppo` and `mcts`. With `auto` the plan can choose an
+algorithm. The default learning rule is V-trace. PPO provides a synchronous comparison
+and MCTS adds planning for environments that support lookahead. The distributed worker
+uses V-trace. The top-level fields record the request. A successful worker reports the
+actual device and algorithm in `result`. CPU time counts toward a wall-clock limit and
+contributes zero GPU-hours. See [the command-line example](cli.md#training-a-task).

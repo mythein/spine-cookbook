@@ -13,6 +13,7 @@ spine [-f table|json] <command>
 | `spine billing balance` | Show the prepaid balance |
 | `spine billing prices` | Show the price of each GPU type per GPU-hour |
 | `spine billing usage START END [--csv PATH]` | Show GPU usage and its cost by the hour |
+| `spine run start TASK_ID --max-gpu-hours HOURS` | Start an approved training run |
 | `spine model list [--served]` | Show the models your runs trained, or only those served now |
 | `spine model serve MODEL_ID` / `stop MODEL_ID` | Turn serving on and off ([Serving a model](serving.md)) |
 | `spine model use MODEL_ID` | Show how to call a model from your own code |
@@ -129,3 +130,19 @@ HTTP to another machine and never follows a redirect with it.
 Run the install script again to update. To remove the tool, delete
 `~/.local/bin/spine`; `spine auth logout` beforehand removes the stored key,
 or delete `~/.spine`.
+
+## Training a task
+
+For a task that benefits from lookahead, request MCTS and follow the run until it finishes.
+Replace `TASK_ID` with the task ID. This command authorizes up to half a GPU-hour.
+
+```sh
+spine run start TASK_ID --max-gpu-hours 0.5 --device cuda --algorithm mcts --watch
+```
+
+This requires training access and matching client, API and worker versions. A strict
+`cuda` request needs a reviewed GPU implementation of the simulator. A Python environment
+needs a native implementation before its steps can run on the GPU. Use `--device cpu` for
+CPU training or omit the flag for automatic placement. `--algorithm` also takes `auto`,
+`vtrace` and `ppo`. The worker operator sets GPU count and node count.
+See [the SDK example](sdk.md#start-a-training-run) for placement and result fields.

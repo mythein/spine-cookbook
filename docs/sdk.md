@@ -136,14 +136,12 @@ if client.training_open():
     print(finished["status"], finished.get("result"))
 ```
 
-`device` accepts `auto`, `cpu` and `cuda`. The default `auto` considers the task, the worker's
-hardware and the exact version of its simulator. Set `cuda` to require a GPU. An explicit
-request can wait in the queue until a compatible worker is available. Training fails if
-the checked source cannot use its compiled GPU implementation.
+`device` accepts `auto`, `cpu` and `cuda`. With `auto`, the default, the platform places the
+run. A run that must train on a GPU (`cuda`) is not open yet, and the platform refuses it.
 
-`algorithm` accepts `auto`, `vtrace`, `ppo` and `mcts`. With `auto` the plan can choose an
-algorithm. The default learning rule is V-trace. PPO provides a synchronous comparison
-and MCTS adds planning for environments that support lookahead. The distributed worker
-uses V-trace. The top-level fields record the request. A successful worker reports the
-actual device and algorithm in `result`. CPU time counts toward a wall-clock limit and
-contributes zero GPU-hours. See [the command-line example](cli.md#training-a-task).
+`algorithm` accepts `auto`, `vtrace`, `ppo` and `mcts`. With `auto` the platform chooses, and
+its default learning rule is V-trace. PPO is a synchronous comparison and MCTS adds planning
+for tasks where looking ahead decides the outcome. The run's top-level fields record what was
+asked for. A finished run reports the device it trained on in `result.device`, and the
+algorithm in `result.algorithm` when you chose one. Time on the CPU counts toward the run's
+time limit and adds no GPU-hours. See [the command-line example](cli.md#training-a-task).

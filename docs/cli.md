@@ -133,16 +133,15 @@ or delete `~/.spine`.
 
 ## Training a task
 
-For a task that benefits from lookahead, request MCTS and follow the run until it finishes.
-Replace `TASK_ID` with the task ID. This command authorizes up to half a GPU-hour.
+For a task where looking ahead decides the outcome, choose MCTS and follow the run until it
+finishes. Replace `TASK_ID` with the task ID. This command authorizes up to half a GPU-hour.
 
 ```sh
-spine run start TASK_ID --max-gpu-hours 0.5 --device cuda --algorithm mcts --watch
+spine run start TASK_ID --max-gpu-hours 0.5 --algorithm mcts --watch
 ```
 
-This requires training access and matching client, API and worker versions. A strict
-`cuda` request needs a reviewed GPU implementation of the simulator. A Python environment
-needs a native implementation before its steps can run on the GPU. Use `--device cpu` for
-CPU training or omit the flag for automatic placement. `--algorithm` also takes `auto`,
-`vtrace` and `ppo`. The worker operator sets GPU count and node count.
-See [the SDK example](sdk.md#start-a-training-run) for placement and result fields.
+This requires training access. `--algorithm` takes `auto` (the default: the platform
+chooses), `vtrace`, `ppo` and `mcts`. `--device` takes `auto` (the default: the platform
+places the run) and `cpu`. A run that must train on a GPU (`--device cuda`) is not open yet,
+and the platform refuses it. See [the SDK example](sdk.md#start-a-training-run) for the
+result fields.

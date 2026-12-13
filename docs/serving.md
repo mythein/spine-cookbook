@@ -1,46 +1,35 @@
 # Serving a model
 
-A training run that finishes leaves a model. Serving turns that model on, so
-that your own code can ask it what to do. You turn serving on and off; the
-model itself is kept either way.
+A finished training run produces a model. Serving turns that model on so your software can request decisions from it. You can turn serving on and off at any time without deleting the model.
 
-> **Where this stands.** Serving is not open yet. The commands and requests
-> on this page are in the tool, the SDK and the API already; until serving
-> opens, turning a model on answers "Serving is not open yet." and nothing
-> is started. They need `spine` 0.3.0 or later.
+> **Where this stands.** Model serving is not open to all accounts yet. The commands, SDK methods, and API endpoints on this page are already available in `spine` 0.3.0 and later. Until serving opens for your organization, turning a model on returns "Serving is not open yet." and starts nothing.
 
 ## The short version
 
 ```sh
-spine model list                      # the models your runs trained
-spine model serve MODEL_ID            # turn serving on
-spine model list --served             # what is served now
-spine model decide MODEL_ID --state @state.json
-spine model stop MODEL_ID             # turn serving off; the model is kept
+spine model list                                  # list trained models
+spine model serve MODEL_ID                        # turn serving on
+spine model list --served                         # list models currently served
+spine model decide MODEL_ID --state @state.json   # request a decision
+spine model stop MODEL_ID                         # turn serving off while keeping the model
 ```
 
-`spine model enable` and `spine model disable` are other names for `serve`
-and `stop`. The console's **Models** page shows the same models, with the
-same on and off.
+`spine model enable` and `spine model disable` are aliases for `serve` and `stop`. The console **Models** page displays the same models and serving controls.
 
-## 1. Look at the model
+## 1. Inspect the model
 
 ```sh
 spine model info MODEL_ID
 ```
 
-You see how long the model trained and on how much practice, how it did
-against your current method on scenarios it never trained on, and two
-forms:
+The output shows training duration, practice volume, evaluation scores against your baseline on unseen scenarios, and two JSON schemas:
 
-- **what a state looks like**: the situation you ask about, as JSON;
-- **what a decision looks like**: what the model answers with.
+- **State schema.** The situation you send to the model as JSON.
+- **Decision schema.** The action object the model returns.
 
-Those two forms are the model's whole interface. They come from your task:
-the fields are the ones of your own data.
+Those two schemas define the entire model interface and use the field names from your task data.
 
-A model is served only if it did better than your current method. One that
-did not is kept, and you can read its figures, but it cannot be turned on.
+You can only serve a model that beat your baseline. A model that did not beat the baseline stays stored so you can inspect its metrics, but it cannot be served.
 
 ## 2. Turn serving on
 
@@ -48,8 +37,7 @@ did not is kept, and you can read its figures, but it cannot be turned on.
 spine model serve MODEL_ID
 ```
 
-The model is `Starting` and then `Served`. `spine model info` shows which;
-`spine model list --served` lists every model that is on. From Python:
+The model transitions from `Starting` to `Served`. Check status with `spine model info`, or list active models with `spine model list --served`. In Python:
 
 ```python
 import spine
@@ -57,15 +45,14 @@ import spine
 client = spine.Client()
 client.serve_model(model_id)
 client.model(model_id)["serving"]["status"]     # "starting", then "on"
-client.models(served=True)                      # the models that are on
+client.models(served=True)                      # active models
 ```
 
-An organization can have two models served at once. Turn one off to serve
-another.
+An organization can serve up to two models at the same time. Stop one model before serving a third.
 
 ### Standard or low latency
 
-A model is served in the standard tier unless you ask for low latency when you turn it on:
+Models serve in the `standard` tier unless you request `low-latency` when turning serving on:
 
 ```sh
 spine model serve MODEL_ID --latency-tier low-latency
@@ -76,20 +63,14 @@ client.serve_model(model_id, latency_tier="low-latency")
 client.model(model_id)["serving"]["latency_tier"]   # "low-latency"
 ```
 
-- `standard`, the default, answers with the model exactly as it was trained.
-- `low-latency` answers faster on hardware that supports it. The model waits as `Starting`
-  until such hardware is free.
+- `standard`, the default, runs the trained model as saved.
+- `low-latency` runs faster on compatible hardware. The model stays in `Starting` until compatible hardware is available.
 
-The stored model is the same in both tiers, so you can serve it one way and then the other.
-To change the tier of a served model, turn it off and serve it again. A low-latency model can
-choose a different action from the standard one for a few states, so compare the two on your
-own states before you switch. `--latency-tier` is in `spine` 0.7.0 and later.
+Both tiers use the same stored model, so you can switch between them by stopping the model and serving it again. Because `low-latency` can choose a different action on a small fraction of states, compare both tiers on your own test states before switching production traffic. `--latency-tier` requires `spine` 0.7.0 or later.
 
-## 3. Ask for a decision
+## 3. Request a decision
 
-This is the route for software. You send a state and get the action the
-model would take. **A decision never calls a language model**: it is the
-model's own answer, in milliseconds.
+Use `decide` from application code. You send a state JSON object and receive the model's action in milliseconds without calling a language model.
 
 ```sh
 spine model decide MODEL_ID --state '{"stock": 4, "day": 2}'
@@ -99,16 +80,16 @@ cat state.json | spine model decide MODEL_ID --state -
 
 ```python
 answer = client.decide(model_id, {"stock": 4, "day": 2})
-answer["action"]          # what to do, in the model's decision form
-answer["confidence"]      # 0 to 1
-answer["alternatives"]    # the other actions it weighed, each with a probability
-answer["value"]           # the outcome it expects
-answer["policy_top"]      # the actions it weighed most, best first, each with a probability
-answer["decision_id"]     # to report the outcome against
-answer["latency_ms"]      # how long the answer took, in milliseconds, when reported
+answer["action"]          # action in the model's decision schema
+answer["confidence"]      # number between 0 and 1
+answer["alternatives"]    # other candidate actions with probabilities
+answer["value"]           # expected outcome
+answer["policy_top"]      # top actions sorted best first with probabilities
+answer["decision_id"]     # identifier used to report the outcome
+answer["latency_ms"]      # server latency in milliseconds when reported
 ```
 
-Over HTTP, with any language:
+Over HTTP from any language:
 
 ```sh
 curl https://api.mythein.com/v1/models/MODEL_ID/decide \
@@ -136,9 +117,7 @@ curl https://api.mythein.com/v1/models/MODEL_ID/decide \
 }
 ```
 
-**Faster or more considered answers.** `effort` sets how much work the model
-puts into a decision: `fast` for the quickest answer, `standard` (the default),
-or `deep` for a more considered answer that takes longer.
+**Effort level.** Set `effort` to control how much computation the model spends on one decision. Supported values are `fast` for the lowest latency, `standard` by default, and `deep` for a more thorough search that takes longer.
 
 ```sh
 spine model decide MODEL_ID --state @state.json --effort fast
@@ -148,26 +127,17 @@ spine model decide MODEL_ID --state @state.json --effort fast
 client.decide(model_id, state, effort="fast")
 ```
 
-`--effort` is in `spine` 0.7.0 and later. The API refuses `search_budget_ms`,
-the option of earlier versions.
+`--effort` requires `spine` 0.7.0 or later. The API refuses `search_budget_ms`, which earlier versions used.
 
-**Comparing with what you do today.** Send `taken` beside the state, the
-action your own system took, and the answer also says whether the two agree
-(`agrees_with_taken`). This lets you run a model next to your current method
-before you act on it.
+**Shadow comparison.** Include `taken` alongside `state` to pass the action your current system chose. The response adds `agrees_with_taken` so you can evaluate the model beside your current method before acting on its output.
 
 ```sh
 spine model decide MODEL_ID --state @state.json --taken '{"order_cases": 0}'
 ```
 
-The request takes a state and, if you like, `taken` and `effort`.
-Nothing else.
+The `/decide` endpoint accepts `state`, optional `taken`, and optional `effort`. Any other field is rejected.
 
-**Reporting what happened.** When you know how a decision turned out, send
-its outcome: the reward it earned, in the units the task is scored in, what
-happened in your own form (any JSON), or both. One outcome a decision. They
-are kept with the decision, in your organization only, to watch whether the
-model still fits your world and to train the next one.
+**Reporting outcomes.** After a decision plays out, send its `reward` in your task's score units, an arbitrary `outcome` JSON payload, or both. You can report one outcome per `decision_id`. Outcomes stay private to your organization so you can monitor performance and inform future training runs.
 
 ```sh
 spine model outcome DECISION_ID --reward -2 --outcome '{"late_deliveries": 2}'
@@ -186,9 +156,7 @@ curl https://api.mythein.com/v1/outcomes \
 
 ## 4. Ask a question in words
 
-This is the route for people and chat tools. It is OpenAI-compatible, so any
-OpenAI client works: give it the address below, your Spine API key and the
-model's id.
+Use the chat endpoint for people and chat tools. It follows the OpenAI Chat Completions format, so any OpenAI client works when pointed at `https://api.mythein.com/v1` with your Spine API key and `MODEL_ID`:
 
 ```python
 from openai import OpenAI
@@ -206,28 +174,21 @@ spine model ask MODEL_ID "Stock is at 4 on day 2. How much should I order?"
 ```
 
 ```python
-answer = client.ask(model_id, "Stock is at 4 on day 2. How much should I order?")   # spine.Client
+answer = client.ask(model_id, "Stock is at 4 on day 2. How much should I order?")
 answer["choices"][0]["message"]["content"]
-answer["decision"]        # the decision the text was written from
+answer["decision"]        # underlying decision used to generate the text
 ```
 
-The text is written from the model's own decision: the numbers in it are
-the decision's numbers or yours. The decision itself comes with the answer,
-under `decision`. If the question does not give the model enough to make a
-state, the answer asks you for what is missing and carries no decision.
+The explanation comes directly from the model's decision, and every figure matches either your input or the returned `decision` object. If your message omits required state fields, the reply asks for the missing values and omits `decision`.
 
-Two things to know:
+Keep two constraints in mind:
 
-- An answer in words takes much longer than a decision (tens of seconds).
-  Software that needs the decision calls `decide`.
-- `stream: true` is accepted; the whole text arrives in one piece.
+- Word answers take tens of seconds. Application code that only needs the action should call `decide`.
+- Setting `stream: true` is accepted, and the complete reply arrives in one chunk.
 
-`spine model info` says whether a served model answers questions in words
-("Questions in words: Yes"). When it says No, `decide` still works.
+`spine model info` reports whether a served model accepts word questions under "Questions in words". When it reports No, `decide` still works.
 
-The same route is also at `https://api.mythein.com/oai/api/v1`, for clients
-set up for that layout. Both take the key as `Authorization: Bearer` or as
-`X-API-Key`.
+The same OpenAI-compatible route is also mounted at `https://api.mythein.com/oai/api/v1`. Both routes accept credentials via `Authorization: Bearer` or `X-API-Key`.
 
 ## 5. Turn serving off
 
@@ -239,25 +200,21 @@ spine model stop MODEL_ID
 client.stop_model(model_id)
 ```
 
-The model stops answering and is kept. Turn it on again whenever you like.
-To remove a model for good, turn it off and then `spine model delete MODEL_ID`.
+Stopping a model halts serving while keeping the trained model stored so you can serve it again later. To delete a model permanently, stop it first and then run `spine model delete MODEL_ID`.
 
 ## When a request is refused
 
-| Answer | What it means |
+| Response | Meaning |
 | --- | --- |
-| `401` | The key is missing or was rejected. |
-| `403` "Serving is not open yet." | Serving has not opened. |
-| `404` | There is no such model in your organization. A key of another organization gets this for your models. |
-| `409` "The model is not being served." | Turn serving on first. |
-| `409` on `serve` | The model did not beat your current method, or two models are served already. |
-| `422` "The state is not in the form this model takes" | Compare the state with the form `spine model info` shows. The answer says which field, when it can. |
-| `422` on any other field | A request takes `state` and `taken` only. |
-| `503` "The model did not answer. Try again." | Try again; if it stays, turn serving off and on. |
+| `401` | The API key is missing or invalid. |
+| `403` "Serving is not open yet." | Serving is not enabled for your organization yet. |
+| `404` | No model with that ID exists in your organization. Keys from another organization receive `404`. |
+| `409` "The model is not being served." | Turn serving on before calling `decide` or `ask`. |
+| `409` on `serve` | The model did not beat the baseline, or two models are already served. |
+| `422` "The state is not in the form this model takes" | Compare your JSON payload against the state schema in `spine model info`. |
+| `422` on another field | `/decide` accepts only `state`, `taken`, and `effort`. |
+| `503` "The model did not answer. Try again." | Retry the request. If it keeps failing, stop and serve the model again. |
 
 ## What you can and cannot see
 
-You see how a model was trained in general terms (time, amount of practice,
-GPU-hours), how it did, the form of its states and decisions, whether it is
-served and how many decisions it has made. A model's files are not handed
-out, and where and how a model runs is not part of any answer.
+The API exposes training duration, practice volume, GPU-hours, evaluation metrics, state and decision schemas, serving status, and decision counts. Model weight files and internal runtime infrastructure are not exposed in API responses.

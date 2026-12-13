@@ -1,31 +1,24 @@
-# Spine Cookbook
+# Spine cookbook
 
-Guides and examples for the Training Spine API by [Mythein](https://mythein.com).
-Spine is how you reach it: the `spine` command-line tool and the Python SDK.
-Both live in [mythein/spine](https://github.com/mythein/spine); this cookbook
-shows how to use them.
+This cookbook provides guides and examples for the Training Spine API by [Mythein](https://mythein.com). You reach the API through the `spine` command-line tool or the Python SDK. Both packages live in [mythein/spine](https://github.com/mythein/spine).
 
 !!! note "Where things stand"
 
-    Training runs and serving are not open yet. Today an account gives you API
-    keys, a balance and the usage and billing views. The serving guide describes
-    what is in the tool and the API already, and says what waits for serving to
-    open.
+    Training runs and model serving are not open to all accounts yet. Every account can manage API keys, inspect prepaid balances, review usage, and create tasks. The serving guide documents the commands already in `spine` and notes what requires serving access.
 
 ## Start here
 
-| | |
+| Guide | What it covers |
 | --- | --- |
-| [Quickstart](quickstart.md) | Install, sign in and make a first request, in about two minutes. |
-| [Command-line tool](cli.md) | Every `spine` command, its output and its exit codes. |
-| [Python SDK](sdk.md) | `spine.Client`, credentials, errors. |
-| [Serving a model](serving.md) | Turn a trained model on and off, ask it for decisions, and call it from an OpenAI client. |
-| [Examples](examples.md) | Short programs you can run after the quickstart. |
+| [Quickstart](quickstart.md) | Install `spine`, sign in, and make your first request in about two minutes. |
+| [Command-line tool](cli.md) | Every `spine` command, its output format, and its exit codes. |
+| [Python SDK](sdk.md) | `spine.Client`, tasks, worlds, training runs, credentials, and errors. |
+| [Serving a model](serving.md) | Turn a trained model on and off, request decisions, and call it from an OpenAI client. |
+| [Examples](examples.md) | Short Python programs you can run after the quickstart. |
 
 ## In one minute
 
-Install the tool, sign in with an API key from the
-[console](https://mythein.com/platform/keys), and check the connection:
+Install the command-line tool, sign in with an API key from the [console](https://mythein.com/platform/keys), and verify the connection:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/mythein/spine/main/install.sh | sh
@@ -33,7 +26,7 @@ spine auth login
 spine auth whoami
 ```
 
-The same from Python:
+Run the same check in Python:
 
 ```python
 import spine
@@ -43,16 +36,15 @@ me = client.whoami()
 print(f"Connected as {me.email} ({me.org_name})")
 ```
 
-The [quickstart](quickstart.md) walks through each step.
+The [quickstart](quickstart.md) walks through each step in detail.
 
 ## The tool and the SDK
 
 | | Command-line tool | Python SDK |
 | --- | --- | --- |
-| **What** | `spine`, one file, no runtime needed | `spine`, a Python package |
-| **Use it for** | Signing in, looking at your account, turning models on and off | The same from your own programs |
+| **Package** | `spine`, a single binary with no runtime dependencies | `mythein-spine`, imported in Python as `spine` |
+| **Use it for** | Signing in, creating tasks, listing worlds, running training, and managing served models | Calling the same API from your own Python programs |
 | **Install** | `curl -fsSL https://raw.githubusercontent.com/mythein/spine/main/install.sh \| sh` | `pip install "git+https://github.com/mythein/spine.git#subdirectory=sdk"` |
 | **Guide** | [Command-line tool](cli.md) | [Python SDK](sdk.md) |
 
-Both read the same stored key, so signing in once with `spine auth login` is
-enough for either.
+Both tools read the same stored API key. Signing in once with `spine auth login` works for both.

@@ -1,34 +1,28 @@
 # Support
 
-## Something in a guide is missing or wrong
+## Fix a missing or incorrect guide
 
-Open an issue in
-[mythein/spine-cookbook](https://github.com/mythein/spine-cookbook/issues).
-Every page here has a "View as Markdown" button at the top: quoting the lines
-you mean helps.
+Open an issue in [mythein/spine-cookbook](https://github.com/mythein/spine-cookbook/issues). Every page includes a "View as Markdown" button at the top so you can quote the exact lines.
 
-## A bug in the tool or the SDK
+## Report a bug in the CLI or SDK
 
-Open an issue in [mythein/spine](https://github.com/mythein/spine/issues) with:
+Open an issue in [mythein/spine](https://github.com/mythein/spine/issues) and include:
 
 - the output of `spine version`,
-- the command or the call, and what it printed,
-- what you expected instead.
+- the command or SDK call and its output,
+- the behavior you expected.
 
-Leave your API key out. A key starts with `mth_`; if one ended up in an issue or
-a log, revoke it under [API keys](https://mythein.com/platform/keys) and make a
-new one.
+Never paste an API key into an issue or log. Keys start with `mth_`. If you expose a key by mistake, revoke it on the [API keys](https://mythein.com/platform/keys) page and create a new one.
 
-## Your account
+## Account and billing questions
 
-For anything about your account, your balance or your organization, write to
-[hello@mythein.com](mailto:hello@mythein.com).
+Write to [hello@mythein.com](mailto:hello@mythein.com) for questions about your account, balance, or organization.
 
 ## First things to check
 
-| What you see | What to try |
+| Message | What to check |
 | --- | --- |
-| "Authentication failed" | `spine auth status`. If the key was revoked, `spine auth logout` and `spine auth login` again. |
-| "Could not connect to Spine" | The network, and `SPINE_BASE_URL` if you set it. |
-| "Serving is not open yet." | Nothing is wrong with your key: serving has not opened. |
-| An old command is missing | `spine version`, then update with the install script in the [quickstart](quickstart.md#2-install-the-command-line-tool). |
+| "Authentication failed" | Run `spine auth status`. If the key was revoked, run `spine auth logout` and then `spine auth login`. |
+| "Could not connect to Spine" | Check your network connection and `SPINE_BASE_URL` if set. |
+| "Serving is not open yet." | Your key is valid, but serving is not enabled for your organization yet. |
+| A command or flag is missing | Run `spine version` and update with the install script in the [quickstart](quickstart.md#2-install-the-command-line-tool). |

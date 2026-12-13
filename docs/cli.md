@@ -6,6 +6,7 @@ spine [-f table|json] <command>
 
 | Command | What it does |
 | --- | --- |
+| `spine` | Open the full-screen interface (at a terminal) |
 | `spine auth login` | Store an API key on this machine |
 | `spine auth logout [--revoke]` | Remove the stored key |
 | `spine auth status` | Check that a key is available and that the server accepts it |
@@ -29,6 +30,32 @@ The `model` commands are in `spine` 0.3.0 and later; turning a model on
 waits for serving to open. The `checkpoint` and `session` commands and `billing checkpoint-storage` are
 in the tool already, but they need the training side of the API, which is
 not served yet. Until it is, they answer "Not found" and say why.
+
+## The full-screen interface
+
+`spine` with no command, at a terminal, opens a full-screen interface. It
+needs `spine` 0.6.0 or later.
+
+![The spine full-screen interface: signing in with an API key, listing a grocery chain's tasks and training runs, following a delivery-routing run from 41% to finished, and listing the trained models.](assets/interface/spine.gif)
+
+The account in the recording, Valecrest Foods, is made up. The same
+recording is also [an MP4 file](assets/interface/spine.mp4).
+
+- **Signing in.** Without a stored key it opens on a sign-in screen. *Sign in
+  with Mythein* opens the console page that creates a key for this machine;
+  *Paste an API key* is for a key you have. The key is checked and stored as
+  `spine auth login` stores it. Esc goes on signed out.
+- **Commands.** Type `/` for the list of commands: it narrows as you type,
+  ↑/↓ choose, Tab completes and Enter runs. A line without a slash runs as a
+  `spine` command, for example `task list` or `run info RUN_ID`.
+- **Lists.** `/tasks`, `/runs` and `/models` show each run's state in colour
+  with a progress bar, and each model's result and whether it is served.
+- **Following a run.** `/watch RUN_ID` follows a run until it ends. Ctrl+C
+  stops following; the run goes on.
+
+Commands that ask before they delete something stop in the interface: pass
+`-y` to them. Ctrl+L clears, Ctrl+Q quits. Piped or in a script, `spine`
+with no command is a usage error, as before.
 
 ## Signing in and out
 

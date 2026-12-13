@@ -45,6 +45,9 @@ you.
 Logged in as you@example.com (Your organization). Stored API key 'laptop' as the default credential.
 ```
 
+Or run `spine` on its own: the [full-screen interface](cli.md#the-full-screen-interface)
+signs you in the same way and keeps your tasks, runs and models one `/` away.
+
 ## 4. Make a first request
 
 ```sh

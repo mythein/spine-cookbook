@@ -38,9 +38,6 @@ needs `spine` 0.6.0 or later.
 
 ![The spine full-screen interface: signing in with an API key, listing a grocery chain's tasks and training runs, following a delivery-routing run from 41% to finished, and listing the trained models.](assets/interface/spine.gif)
 
-The account in the recording, Valecrest Foods, is made up. The same
-recording is also [an MP4 file](assets/interface/spine.mp4).
-
 - **Signing in.** Without a stored key it opens on a sign-in screen. *Sign in
   with Mythein* opens the console page that creates a key for this machine;
   *Paste an API key* is for a key you have. The key is checked and stored as

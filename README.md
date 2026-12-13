@@ -15,9 +15,6 @@ click away.
 
 <img src="docs/assets/interface/spine.gif" width="100%" alt="The spine full-screen interface: signing in with an API key, listing a grocery chain's tasks and training runs, following a delivery-routing run to its end, and listing the trained models.">
 
-<sub>`spine` 0.6.0 at a terminal, with a made-up account. The
-[command-line guide](docs/cli.md#the-full-screen-interface) shows how to use it.</sub>
-
 ## Where things stand
 
 Training runs and serving are not open yet. Today an account gives you API

@@ -50,8 +50,9 @@ needs `spine` 0.6.0 or later.
 - **Following a run.** `/watch RUN_ID` follows a run until it ends. Ctrl+C
   stops following; the run goes on.
 
-Commands that ask before they delete something stop in the interface: pass
-`-y` to them. Ctrl+L clears, Ctrl+Q quits. Piped or in a script, `spine`
+A command that asks before it deletes or stops something shows what it
+would do, and the interface asks: y and Enter go ahead, Enter or Esc keep
+it. Ctrl+L clears, Ctrl+Q quits. Piped or in a script, `spine`
 with no command is a usage error, as before.
 
 ## Signing in and out

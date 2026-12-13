@@ -90,6 +90,26 @@ client.openai_base_url               # base_url for an OpenAI client
 [Serving a model](serving.md) walks through each of these and what the
 answers hold.
 
+## Checkpoints and session traces
+
+The same as the `spine checkpoint`, `spine session` and
+`spine billing checkpoint-storage` commands, in `spine` 0.6.1 and later. They
+need the training side of the API, which is not served yet; until it is they
+raise `spine.APIError` with status 404.
+
+```python
+path = "spine://run-1/sampler_weights/final"
+client.checkpoints(limit=20)         # the newest across your runs; limit=None for all
+client.checkpoints("run-1")          # every checkpoint of one run, oldest first
+client.checkpoint(path)              # size, type, whether it is public, when it expires
+client.download_checkpoint(path)     # into run-1_sampler_weights_final/, whole or not at all
+client.publish_checkpoint(path)      # usable by anyone with the path; unpublish_checkpoint undoes it
+client.set_checkpoint_ttl(path, 86400)  # delete it in a day; None keeps it
+client.delete_checkpoint(path)
+client.checkpoint_storage()["rows"]  # storage the organization's checkpoints take, by owner
+client.export_trace("sess-1")        # the session's timeline, written to sess-1.trace
+```
+
 ## Errors
 
 ```python

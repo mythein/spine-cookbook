@@ -63,33 +63,27 @@ client.models(served=True)                      # the models that are on
 An organization can have two models served at once. Turn one off to serve
 another.
 
-### The numbers it answers in
+### Standard or low latency
 
-A model is served in fp32 unless you ask for another precision when you turn it on:
+A model is served in the standard tier unless you ask for low latency when you turn it on:
 
 ```sh
-spine model serve MODEL_ID --precision bf16
-spine model serve MODEL_ID --precision nvfp4
-spine model serve MODEL_ID --precision nvfp4 --nvfp4-activations
+spine model serve MODEL_ID --latency-tier low-latency
 ```
 
 ```python
-client.serve_model(model_id, precision="nvfp4")
-client.model(model_id)["serving"]["precision"]   # "nvfp4"
+client.serve_model(model_id, latency_tier="low-latency")
+client.model(model_id)["serving"]["latency_tier"]   # "low-latency"
 ```
 
-- `fp32`, the default, answers with the model's own weights.
-- `bf16` computes in bfloat16, which is faster on GPUs.
-- `nvfp4` quantizes the weights between the model's hidden layers to 4-bit numbers when it is
-  loaded: each group of 16 values shares one scale, and the whole matrix has one more. The
-  first layer and the output layers keep fp32. It needs a model with two or more hidden layers
-  and a GPU with FP4 tensor cores, and the model waits as `Starting` until one is free. With
-  `--nvfp4-activations` those layers' inputs are 4-bit too.
+- `standard`, the default, answers with the model exactly as it was trained.
+- `low-latency` answers faster on hardware that supports it. The model waits as `Starting`
+  until such hardware is free.
 
-The stored model is the same in every precision, so you can serve it one way and then another.
-To change how a served model answers, turn it off and serve it again. A 4-bit model can choose
-a different action from the fp32 one for a few states, so compare the two on your own states
-before you switch.
+The stored model is the same in both tiers, so you can serve it one way and then the other.
+To change the tier of a served model, turn it off and serve it again. A low-latency model can
+choose a different action from the standard one for a few states, so compare the two on your
+own states before you switch. `--latency-tier` is in `spine` 0.7.0 and later.
 
 ## 3. Ask for a decision
 
@@ -111,7 +105,7 @@ answer["alternatives"]    # the other actions it weighed, each with a probabilit
 answer["value"]           # the outcome it expects
 answer["policy_top"]      # the actions it weighed most, best first, each with a probability
 answer["decision_id"]     # to report the outcome against
-answer["search_stats"]    # simulations, depth, time_ms and backend: how it was found
+answer["latency_ms"]      # how long the answer took, in milliseconds, when reported
 ```
 
 Over HTTP, with any language:
@@ -138,22 +132,24 @@ curl https://api.mythein.com/v1/models/MODEL_ID/decide \
     {"action": {"order_cases": 2}, "probability": 0.11}
   ],
   "value": -1.4,
-  "search_stats": {"simulations": 64, "depth": 9, "time_ms": 12.4, "backend": "cpu"}
+  "latency_ms": 3.1
 }
 ```
 
-**The fastest answer.** `search_budget_ms` is how long the model may look
-ahead before it answers, from 0 to 10000. With `0` the model answers from its
-network alone, which is the fastest decision; without it, the model searches
-as it was trained to.
+**Faster or more considered answers.** `effort` sets how much work the model
+puts into a decision: `fast` for the quickest answer, `standard` (the default),
+or `deep` for a more considered answer that takes longer.
 
 ```sh
-spine model decide MODEL_ID --state @state.json --search-budget-ms 0
+spine model decide MODEL_ID --state @state.json --effort fast
 ```
 
 ```python
-client.decide(model_id, state, search_budget_ms=0)
+client.decide(model_id, state, effort="fast")
 ```
+
+`--effort` is in `spine` 0.7.0 and later. The API refuses `search_budget_ms`,
+the option of earlier versions.
 
 **Comparing with what you do today.** Send `taken` beside the state, the
 action your own system took, and the answer also says whether the two agree
@@ -164,7 +160,7 @@ before you act on it.
 spine model decide MODEL_ID --state @state.json --taken '{"order_cases": 0}'
 ```
 
-The request takes a state and, if you like, `taken` and `search_budget_ms`.
+The request takes a state and, if you like, `taken` and `effort`.
 Nothing else.
 
 **Reporting what happened.** When you know how a decision turned out, send

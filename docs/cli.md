@@ -18,7 +18,7 @@ spine [-f table|json] <command>
 | `spine model list [--served]` | Show the models your runs trained, or only those served now |
 | `spine model serve MODEL_ID` / `stop MODEL_ID` | Turn serving on and off ([Serving a model](serving.md)) |
 | `spine model use MODEL_ID` | Show how to call a model from your own code |
-| `spine model decide MODEL_ID --state …` | Ask a served model for a decision (`--search-budget-ms 0`: the fastest answer) |
+| `spine model decide MODEL_ID --state …` | Ask a served model for a decision (`--effort fast`: the fastest answer) |
 | `spine model outcome DECISION_ID --reward …` | Report what happened after a decision |
 | `spine model ask MODEL_ID QUESTION` | Ask a served model a question in words |
 | `spine version` | Show the tool's version |
@@ -159,35 +159,29 @@ or delete `~/.spine`.
 
 ## Training a task
 
-For a task where looking ahead decides the outcome, choose MCTS and follow the run until it
-finishes. Replace `TASK_ID` with the task ID. This command authorizes up to half a GPU-hour.
+Start a run and follow it until it finishes. Replace `TASK_ID` with the task ID. This
+command authorizes up to half a GPU-hour.
 
 ```sh
-spine run start TASK_ID --max-gpu-hours 0.5 --algorithm mcts --watch
+spine run start TASK_ID --max-gpu-hours 0.5 --watch
 ```
 
-This requires training access. `--algorithm` takes `auto` (the default: the platform
-chooses), `vtrace`, `ppo` and `mcts`. `--optimizer` takes `auto` (the default: Adam),
-`adam`, `adamw` and `muon`; Muon is for networks with two or more hidden layers and runs of
-many iterations. `--device` takes `auto` (the default: the platform
-places the run) and `cpu`. A run that must train on a GPU (`--device cuda`) is not open yet,
-and the platform refuses it. See [the SDK example](sdk.md#start-a-training-run) for the
-result fields.
+This requires training access. `--profile` trades training speed against thoroughness:
+`balanced` (the default), `fast` for quicker iterations, or `thorough` for deeper
+optimization. The platform chooses everything else about how the model is trained. See
+[the SDK example](sdk.md#start-a-training-run) for the result fields.
+
+```sh
+spine run start TASK_ID --max-gpu-hours 0.5 --profile thorough --watch
+```
+
+`--profile` is in `spine` 0.7.0 and later. The API no longer accepts the training options
+of earlier versions (`--device`, `--algorithm`, `--optimizer`, `--precision` and
+`--rollout-precision`) and refuses a run started with one of them: run the install script
+again to update.
 
 The platform builds each task's practice environment from your data and instructions, and
 also checks that the environment can run on GPUs. When that check finds a problem, the
 environment is corrected before training; if it still cannot run on GPUs, the run plays its
 practice episodes on CPUs, and the model trains as usual.
 
-`--precision` sets the numbers the model trains in: `fp32` (the default), `bf16` or `fp64`.
-`bf16` is mixed precision: the network's products run in bfloat16 on a GPU's tensor cores,
-while the weights, the optimizer's state, the rewards and returns and the probabilities stay in
-fp32. On the CPU a `bf16` run trains in fp32, and `spine run info` says so ("Trained in").
-`fp64` is the reference, for checking results; it is slow on GPUs. `--rollout-precision nvfp4`
-plays the practice episodes in 4-bit numbers (NVFP4) on GPUs with FP4 tensor cores, while the
-model still learns in its own precision; it needs a network with two or more hidden layers. It goes with `vtrace` and with `auto`, not with
-`ppo` (which learns only from its current weights) nor with `fp64`.
-
-```sh
-spine run start TASK_ID --max-gpu-hours 0.5 --precision bf16
-```

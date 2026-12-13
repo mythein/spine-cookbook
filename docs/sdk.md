@@ -80,7 +80,7 @@ string).
 client.models()                      # the models your runs trained
 client.models(served=True)           # those that are served now
 client.serve_model(model_id)         # turn serving on
-client.decide(model_id, state)       # a decision for a state; search_budget_ms=0 is the fastest
+client.decide(model_id, state)       # a decision for a state; effort="fast" is the fastest
 client.report_outcome(decision_id, reward=-2)  # what happened after it
 client.ask(model_id, "…")            # a question in words
 client.stop_model(model_id)          # turn serving off; the model is kept
@@ -152,35 +152,24 @@ within the supplied budget.
 
 ```python
 if client.training_open():
-    run = client.start_run(task_id, "0.5", device="auto", algorithm="vtrace")
+    run = client.start_run(task_id, "0.5", profile="balanced")
     finished = client.wait_run(run["id"])
     print(finished["status"], finished.get("result"))
 ```
 
-`device` accepts `auto`, `cpu` and `cuda`. With `auto`, the default, the platform places the
-run. A run that must train on a GPU (`cuda`) is not open yet, and the platform refuses it.
+`profile` accepts `fast`, `balanced` (the default) and `thorough`: it trades training speed
+against thoroughness, and the platform chooses everything else about how the model is
+trained. The run keeps the profile it was started with in `profile`.
 
-`algorithm` accepts `auto`, `vtrace`, `ppo` and `mcts`. With `auto` the platform chooses, and
-its default learning rule is V-trace. PPO is a synchronous comparison and MCTS adds planning
-for tasks where looking ahead decides the outcome. The run's top-level fields record what was
-asked for. A finished run reports the device it trained on in `result.device`, and the
-algorithm in `result.algorithm` when you chose one. Time on the CPU counts toward the run's
-time limit and adds no GPU-hours: a run on the CPU reports `result.cpu_hours` and a
-`result.gpu_hours` of 0, a run on a GPU its `result.gpu_hours`. See
-[the command-line example](cli.md#training-a-task).
-
-`optimizer` accepts `auto`, `adam`, `adamw` and `muon`. With `auto` the platform uses Adam.
-AdamW adds weight decay. Muon orthogonalizes the steps of the weight matrices between hidden
-layers and suits networks with two or more hidden layers trained over many iterations. A
-finished run reports the optimizer in `result.optimizer` when you chose one.
-
-`precision` accepts `auto` (fp32), `fp32`, `bf16` and `fp64`, and `rollout_precision` accepts
-`auto` and `nvfp4`. `bf16` is mixed precision on a GPU's tensor cores; the weights and the
-optimizer's state stay in fp32, and on the CPU the run trains in fp32. `fp64` is the reference.
-`nvfp4` plays the practice episodes in 4 bits on GPUs with FP4 tensor cores, for networks with
-two or more hidden layers; it goes with `vtrace` and `auto`, not with `ppo` nor `fp64`. A finished run reports `result.precision` (what
-it trained in) and `result.rollout_precision` when you chose them.
+A finished run's `result` holds its `verdict`, the model's and the current method's scores
+(`policy_score`, `baseline_score`) and their `difference`, the `margin` and the number of
+`scenarios` it was tested on. Time on the CPU counts toward the run's time limit and adds no
+GPU-hours: a run on the CPU reports `result.cpu_hours` and a `result.gpu_hours` of 0, a run
+on a GPU its `result.gpu_hours`. See [the command-line example](cli.md#training-a-task).
 
 ```python
-client.start_run(task_id, 0.5, precision="bf16", rollout_precision="nvfp4")
+client.start_run(task_id, 0.5, profile="fast")
 ```
+
+`profile` is in the SDK of `spine` 0.7.0 and later. The API refuses the training options of
+earlier versions (`device`, `algorithm`, `optimizer`, `precision` and `rollout_precision`).

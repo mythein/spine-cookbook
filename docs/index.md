@@ -43,7 +43,7 @@ The [quickstart](quickstart.md) walks through each step in detail.
 | | Command-line tool | Python SDK |
 | --- | --- | --- |
 | **Package** | `spine`, a single binary with no runtime dependencies | `mythein-spine`, imported in Python as `spine` |
-| **Use it for** | Signing in, creating tasks, listing worlds, running training, and managing served models | Calling the same API from your own Python programs |
+| **Use it for** | Signing in, creating tasks, importing traces or datasets, listing worlds, watching live training runs, and managing served models | Calling the same API from your own Python programs |
 | **Install** | `curl -fsSL https://raw.githubusercontent.com/mythein/spine/main/install.sh \| sh` | `pip install "git+https://github.com/mythein/spine.git#subdirectory=sdk"` |
 | **Guide** | [Command-line tool](cli.md) | [Python SDK](sdk.md) |
 

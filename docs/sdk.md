@@ -50,6 +50,23 @@ details = client.task(task["id"])
 
 Pass either `prompt` or `goal` to `create_task`, not both. You can also attach local files through `data=[...]` and `knowledge=[...]`. A task created with `prompt` or `world_id` can start training without uploading data files. `client.worlds()`, `prompt`, and `world_id` require `spine` 0.8.0 or later.
 
+## Importing traces and datasets
+
+Import traces from Langfuse or LangSmith, or pull a split from Hugging Face Datasets (`spine` 0.9.0 or later):
+
+```python
+# Pull from a provider and upload normalized JSONL + Markdown summary to a task
+client.import_langfuse(task["id"], tags=["routing"], min_scores={"success": 0.8})
+client.import_langsmith(task["id"], project="support-router", only_scored=True)
+client.import_huggingface("org/dataset", task["id"], split="train", limit=500)
+
+# Or run standalone without signing in to Spine
+local = spine.import_huggingface("gradiated/yoda", split="train", limit=50, output="yoda.jsonl")
+print(len(local.records), local.summary_filename)
+```
+
+Provider credentials (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGSMITH_API_KEY`, `HF_TOKEN`) stay on your machine and are never sent to Spine. Trace imports omit raw prompt and output text by default (`include_io=False`), keeping structural summaries, spans, latency/cost metrics, and scores.
+
 ## Start a training run
 
 Pass the ID of an existing task and check availability first. Starting a run authorizes training up to the supplied GPU-hour budget:
@@ -57,7 +74,10 @@ Pass the ID of an existing task and check availability first. Starting a run aut
 ```python
 if client.training_open():
     run = client.start_run(task_id, "0.5", profile="balanced")
-    finished = client.wait_run(run["id"])
+    finished = client.wait_run(
+        run["id"],
+        on_progress=lambda r: print(spine.progress_bar(r), (r.get("metrics") or {}).get("best")),
+    )
     print(finished["status"], finished.get("result"))
 ```
 
@@ -66,6 +86,8 @@ if client.training_open():
 ```python
 client.start_run(task_id, 0.5, profile="fast", world_id="peak-store-r1")
 ```
+
+While training is running (and after completion), `client.run(run_id)` and `wait_run(..., on_progress=...)` include an optional `metrics` object (`spine` 0.9.0 or later) with universal progress and evaluation telemetry: `iteration`/`total_iterations`, `round`/`total_rounds`, `episodes`, `episodes_per_sec`, `eta_seconds`, `gpu_hours_used`/`cpu_hours_used`, `best`, `history` (policy, selection, and baseline scores over iterations), saved `checkpoints`, and timestamped `events`. Fields are omitted when unavailable rather than fabricated.
 
 A finished run's `result` dictionary contains `verdict`, `policy_score`, `baseline_score`, `difference`, `margin`, and `scenarios`. Time spent on CPUs counts toward the run time limit and adds zero GPU-hours. A CPU run reports `result.cpu_hours` and `result.gpu_hours` of `0`, while a GPU run reports `result.gpu_hours`. See [the command-line example](cli.md#training-a-task).
 

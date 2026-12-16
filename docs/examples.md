@@ -31,3 +31,13 @@ python examples/ask_a_model.py MODEL_ID state.json
 ```
 
 {{ example: examples/ask_a_model.py }}
+
+## Import traces or a dataset and watch training
+
+Imports scored Langfuse traces (or a Hugging Face dataset split when Langfuse keys are unset) into a task and prints live score and throughput updates while training runs.
+
+```sh
+python examples/import_traces.py TASK_ID
+```
+
+{{ example: examples/import_traces.py }}

@@ -9,7 +9,7 @@ This repository contains guides and examples for the Training Spine API by [Myth
 
 You can read these guides as a website at **[cookbook.mythein.com](https://cookbook.mythein.com)**. The site adds search, dark mode, and a Markdown download button on every page.
 
-<img src="docs/assets/interface/spine.gif" width="100%" alt="The spine full-screen interface signing in with an API key, listing tasks and training runs, following a run to completion, and listing trained models.">
+<img src="docs/assets/interface/spine.gif" width="100%" alt="The spine full-screen interface signing in with an API key, listing tasks and training runs, watching a run in the live Braille training dashboard with score curves, throughput, checkpoints and events, and listing trained models.">
 
 ## Where things stand
 
@@ -31,6 +31,7 @@ Training runs and model serving are not open to all accounts yet. Every account 
 | [`examples/first_connection.py`](examples/first_connection.py) | Verifies an API key and prints the account and organization name. |
 | [`examples/usage_report.py`](examples/usage_report.py) | Sums the last seven days of GPU time by GPU type. |
 | [`examples/ask_a_model.py`](examples/ask_a_model.py) | Turns a model on, requests a decision, and restores the prior serving state. |
+| [`examples/import_traces.py`](examples/import_traces.py) | Imports Langfuse traces or a Hugging Face dataset split and prints live training metrics. |
 
 Run an example after completing the quickstart:
 

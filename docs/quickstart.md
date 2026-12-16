@@ -38,7 +38,7 @@ The command prints a link that creates a key named after your machine, then prom
 Logged in as you@example.com (Your organization). Stored API key 'laptop' as the default credential.
 ```
 
-You can also run `spine` with no arguments to open the [full-screen interface](cli.md#the-full-screen-interface). It signs you in the same way and gives you a `/` command menu for tasks, worlds, runs, and models.
+You can also run `spine` with no arguments to open the [full-screen interface](cli.md#the-full-screen-interface). It signs you in the same way, gives you a `/` command menu for tasks, worlds, imports, runs, and models, and opens a live Braille dashboard when watching a training run.
 
 ## 4. Make a first request
 

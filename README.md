@@ -9,7 +9,7 @@ This repository contains guides and examples for the Training Spine API by [Myth
 
 You can read these guides as a website at **[cookbook.mythein.com](https://cookbook.mythein.com)**. The site adds search, dark mode, and a Markdown download button on every page.
 
-<img src="docs/assets/interface/spine.gif" width="100%" alt="The spine full-screen interface signing in with an API key, listing tasks and training runs, watching a run in the live Braille training dashboard with score curves, throughput, checkpoints and events, and listing trained models.">
+<img src="docs/assets/interface/spine.gif" width="100%" alt="The spine full-screen interface signing in with an API key, importing a Hugging Face dataset and scored Langfuse traces into a task, listing tasks and training runs, watching a run in the live Braille training dashboard with score curves, throughput, checkpoints and events, and listing trained models.">
 
 ## Where things stand
 

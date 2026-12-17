@@ -37,7 +37,7 @@ The `model` commands require `spine` 0.3.0 or later, and turning a model on requ
 
 Running `spine` with no arguments in a terminal opens the full-screen interface (`spine` 0.6.0 or later; the live training dashboard and import slash commands require `spine` 0.9.0 or later).
 
-![The spine full-screen interface signing in with an API key, listing tasks and training runs, watching a delivery-routing run in the live Braille training dashboard with score curves, throughput, checkpoints and events, and listing trained models.](assets/interface/spine.gif)
+![The spine full-screen interface signing in with an API key, importing a Hugging Face dataset and scored Langfuse traces into a task, listing tasks and training runs, watching a delivery-routing run in the live Braille training dashboard with score curves, throughput, checkpoints and events, and listing trained models.](assets/interface/spine.gif)
 
 - **Signing in.** When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
 - **Commands.** Type `/` to open the command menu. The menu narrows as you type. Use the Up and Down arrow keys to choose a command, press Tab to complete it, and press Enter to run it. Any line without a leading slash runs directly as a `spine` command, such as `task list` or `run info RUN_ID`.

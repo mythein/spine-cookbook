@@ -2,6 +2,8 @@
 
 This cookbook provides guides and examples for the Training Spine API by [Mythein](https://mythein.com). You reach the API through the `spine` command-line tool or the Python SDK. Both packages live in [mythein/spine](https://github.com/mythein/spine).
 
+![The spine full-screen interface framed on a pastel art-gray backdrop: signing in with an API key, importing a Hugging Face dataset and scored Langfuse traces into a task, listing tasks and training runs, watching a run in the live Braille training dashboard with score curves, throughput, checkpoints and events, and listing trained models.](assets/interface/spine-showcase.gif)
+
 !!! note "Where things stand"
 
     Training runs and model serving are not open to all accounts yet. Every account can manage API keys, inspect prepaid balances, review usage, and create tasks. The serving guide documents the commands already in `spine` and notes what requires serving access.

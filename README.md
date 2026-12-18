@@ -5,33 +5,33 @@
 
 # Spine cookbook
 
-This repository contains guides and examples for the Training Spine API by [Mythein](https://mythein.com). You call the API through the `spine` command-line tool or the Python SDK, both developed in [mythein/spine](https://github.com/mythein/spine).
+This repository contains guides and examples for `spine` `0.10.0` and the Training Spine API by [Mythein](https://mythein.com). Spine is built around persistent **Projects** (shared context) and always-on **Experiences** (learners that absorb updates and files, ask clarifying questions, and serve live decisions). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [mythein/spine](https://github.com/mythein/spine).
 
 You can read these guides as a website at **[cookbook.mythein.com](https://cookbook.mythein.com)**. The site adds search, dark mode, and a Markdown download button on every page.
 
-<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="The spine full-screen interface framed on a pastel art-gray backdrop: signing in with an API key, importing a Hugging Face dataset and scored Langfuse traces into a task, listing tasks and training runs, watching a run in the live Braille training dashboard with score curves, throughput, checkpoints and events, and listing trained models.">
+<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.10.0 full-screen terminal interface framed on a pastel art-gray backdrop: the sign-in screen, the empty workspace with the animated Braille Mythein mascot and speech bubble, creating a project and experience, the interactive Projects and Experiences workspace with plain-language status, clarifying questions, live serving, and test decisions.">
 
 ## Where things stand
 
-Training runs and model serving are not open to all accounts yet. Every account can manage API keys, inspect prepaid balances, review usage, and create tasks. The serving guide documents the commands and SDK calls that are already in `spine` and notes what requires serving access.
+Background training and live serving are enabled gradually across organizations. Every account can manage API keys, inspect prepaid balances, review usage, and organize projects. The [serving guide](docs/serving.md) covers the live decision, question, and outcome commands in `spine` `0.10.0`.
 
 ## Start here
 
 | Guide | What it covers |
 | --- | --- |
 | [Quickstart](docs/quickstart.md) | Install `spine`, sign in, and make your first request in about two minutes. |
-| [Command-line tool](docs/cli.md) | Every `spine` command, its output format, and its exit codes. |
-| [Python SDK](docs/sdk.md) | `spine.Client`, tasks, worlds, training runs, credentials, and errors. |
-| [Serving a model](docs/serving.md) | Turn a trained model on and off, request decisions, and call it from an OpenAI client. |
+| [Command-line tool](docs/cli.md) | Every `spine` command, the full-screen TUI and animated mascot, imports, MCP server, and exit codes. |
+| [Python SDK](docs/sdk.md) | `spine.Client`, projects, experiences, trace and dataset imports, credentials, and errors. |
+| [Serving an experience](docs/serving.md) | Turn live serving on and off, request decisions, ask plain-language questions, and report outcomes. |
 
 ## Examples
 
 | File | What it does |
 | --- | --- |
-| [`examples/first_connection.py`](examples/first_connection.py) | Verifies an API key and prints the account and organization name. |
+| [`examples/first_connection.py`](examples/first_connection.py) | Verifies an API key and prints the account, organization, and balance. |
 | [`examples/usage_report.py`](examples/usage_report.py) | Sums the last seven days of GPU time by GPU type. |
-| [`examples/ask_a_model.py`](examples/ask_a_model.py) | Turns a model on, requests a decision, and restores the prior serving state. |
-| [`examples/import_traces.py`](examples/import_traces.py) | Imports Langfuse traces or a Hugging Face dataset split and prints live training metrics. |
+| [`examples/ask_an_experience.py`](examples/ask_an_experience.py) | Turns serving on if needed, requests a decision from an experience, and restores the prior serving state. |
+| [`examples/import_traces.py`](examples/import_traces.py) | Imports Langfuse traces or a Hugging Face dataset split into an experience (or exports locally) and follows status. |
 
 Run an example after completing the quickstart:
 

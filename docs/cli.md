@@ -11,43 +11,47 @@ spine [-f table|json] <command>
 | `spine auth logout [--revoke]` | Remove the stored key |
 | `spine auth status` | Check that a key is available and accepted by the server |
 | `spine auth whoami` | Show the user and organization for the active key |
-| `spine task worlds` | List available catalog worlds |
-| `spine task create --prompt TEXT [--world ID] [--data PATH]` | Create a task from a single prompt or structured fields |
-| `spine task list` / `info TASK_ID` | List tasks or inspect one task and its files |
-| `spine task update TASK_ID ...` / `download TASK_ID` | Edit a task or download its files locally |
-| `spine task import langfuse\|langsmith\|hf ...` | Import traces, spans, scores, or Hugging Face dataset splits into a task |
-| `spine run start TASK_ID --max-gpu-hours HOURS [--profile P] [--world ID]` | Start a training run |
-| `spine run list` / `info RUN_ID` / `watch RUN_ID` | Inspect runs or open the live training watch dashboard |
+| `spine project list [--include-archived]` | List projects in your organization |
+| `spine project create [NAME] --summary TEXT [--context TEXT \| --context-file FILE] [--slug SLUG]` | Create a persistent project with shared context |
+| `spine project info [PROJECT]` | Show a project's saved context and its experiences |
+| `spine project update PROJECT ...` | Update a project's name, summary, context, or status |
+| `spine project use [PROJECT \| --clear]` | Set, inspect, or clear the default project (`.spine-project`) |
+| `spine experience list [--project P] [--include-archived]` | List experiences across your organization or inside one project |
+| `spine experience create [NAME] --brief TEXT [--project P] [--file FILE]... [--context-file FILE]... [--no-start]` | Create an always-on experience and start learning |
+| `spine experience status ID [--watch]` | Show plain-language status, questions, live state, and schemas (alias `info`) |
+| `spine experience update ID [MESSAGE] [--kind KIND] [--file FILE]... [--context-file FILE]... [--no-resume]` | Send an update, answer, blocker, or new files to an experience |
+| `spine experience history ID [--limit N]` | Show the ordered update journal (alias `updates`) |
+| `spine experience files ID` | List files attached to an experience |
+| `spine experience upload ID FILE... [--kind data\|context]` | Upload data or context files to an experience |
+| `spine experience remove-file ID FILE [--kind data\|context]` | Remove a file by file ID or name |
+| `spine experience import langfuse\|langsmith\|hf ...` | Import traces, scores, or a Hugging Face dataset split |
+| `spine experience pause ID` / `resume ID [--budget-cap HOURS]` | Pause or resume background learning |
+| `spine experience archive ID` / `unarchive ID` | Archive or restore an experience |
+| `spine experience serve ID` / `stop-serving ID` | Turn live serving on or off ([Serving an experience](serving.md)) |
+| `spine experience state ID ...` | Update auto-serve, auto-resume, budget cap, run slice, or idle sleep |
+| `spine decide ID --state JSON\|@FILE\|-` | Request a decision from a live experience (same as `spine experience decide`) |
+| `spine ask ID QUESTION` | Ask a live experience a question in plain language (same as `spine experience ask`) |
+| `spine outcome DECISION_ID [--reward N] [--outcome JSON\|@FILE\|-]` | Report what happened after a decision |
 | `spine billing balance` | Show the prepaid balance |
 | `spine billing prices` | Show the price of each GPU type per GPU-hour |
-| `spine billing usage START END [--csv PATH]` | Show hourly GPU usage and cost |
-| `spine model list [--served]` | List trained models, or filter to models currently served |
-| `spine model serve MODEL_ID` / `stop MODEL_ID` | Turn model serving on and off ([Serving a model](serving.md)) |
-| `spine model use MODEL_ID` | Print code snippets for calling a model |
-| `spine model decide MODEL_ID --state ...` | Request a decision from a served model |
-| `spine model outcome DECISION_ID --reward ...` | Report what happened after a decision |
-| `spine model ask MODEL_ID QUESTION` | Ask a served model a question in plain language |
+| `spine billing usage START END [--csv PATH]` | Show hourly GPU usage and cost (max 14 days) |
+| `spine mcp` | Start the stdio MCP server (12 core tools) |
 | `spine version` | Show the installed version of `spine` |
 
-Run `spine <command> --help` for full flag details. Install `spine` using the script in the [quickstart](quickstart.md#2-install-the-command-line-tool).
-
-The `model` commands require `spine` 0.3.0 or later, and turning a model on requires serving access. The `checkpoint`, `session`, and `billing checkpoint-storage` commands require the training side of the API. When that endpoint is not active for your account, those commands return a "Not found" error explaining why.
+`spine exp` is a shorthand alias for `spine experience`. Run `spine <command> --help` for full flag details. Install or update `spine` using the script in the [quickstart](quickstart.md#2-install-the-command-line-tool).
 
 ## The full-screen interface
 
-Running `spine` with no arguments in a terminal opens the full-screen interface (`spine` 0.6.0 or later; the live training dashboard and import slash commands require `spine` 0.9.0 or later).
+Running `spine` with no arguments in a terminal opens the full-screen interface (`spine` `0.10.0`).
 
-![The spine full-screen interface signing in with an API key, importing a Hugging Face dataset and scored Langfuse traces into a task, listing tasks and training runs, watching a delivery-routing run in the live Braille training dashboard with score curves, throughput, checkpoints and events, and listing trained models.](assets/interface/spine.gif)
+![Spine 0.10.0 full-screen terminal interface: the sign-in screen, the empty workspace with the animated Braille Mythein mascot and speech bubble, creating a project and experience, the interactive Projects and Experiences workspace with plain-language status, clarifying questions, live serving, and test decisions.](assets/interface/spine.gif)
 
 - **Signing in.** When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
-- **Commands.** Type `/` to open the command menu. The menu narrows as you type. Use the Up and Down arrow keys to choose a command, press Tab to complete it, and press Enter to run it. Any line without a leading slash runs directly as a `spine` command, such as `task list` or `run info RUN_ID`.
-- **Lists.** `/tasks`, `/worlds`, `/runs`, and `/models` render styled tables. Runs show colored status labels and progress bars, and models show evaluation results and serving status.
-- **Live training dashboard.** `/watch RUN_ID` opens a full-screen training dashboard with iteration and GPU-hour budget bars, a high-resolution Braille score chart (`policy`, `selection`, `baseline`, and `best`), a throughput (`ep/s`) strip, saved round checkpoints, and timestamped events. Press `q` to detach while the run continues on the server, `c` to request cancellation, `l` to inspect logs and results, or `?` for keys.
-- **Importing external data.** `/import-langfuse`, `/import-langsmith`, and `/import-hf` pull traces or dataset splits directly into a task.
+- **Empty workspace and animated mascot.** When you have no projects yet, a Unicode Braille Mythein mascot greets you with a calm, rotating speech bubble and quick-start hints. The mascot morphs smoothly across real session states (idle, loading, creating, learning, needs input, serving, paused, celebrate, and error) and respects `NO_COLOR` and `REDUCED_MOTION`.
+- **Projects and Experiences workspace.** Browse projects and experiences side by side, read plain-language stage summaries and clarifying questions, inspect the update journal, and test live decisions. A compact animated mascot in the header mirrors the active workspace state and hides automatically on very small terminals.
+- **Commands.** Type `/` to open the command palette (`/workspace`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/balance`, `/prices`, `/usage`, `/whoami`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list` or `experience status ID`.
 
-![Live training watch dashboard in spine showing dual progress and budget bars, Braille score curves against the baseline, throughput strip, checkpoints, and events.](assets/interface/watch-live.png)
-
-Any destructive action shows what it will delete or stop and asks for confirmation. Press `y` and Enter to proceed, or press Enter or Escape to cancel. Press Ctrl+L to clear the screen and Ctrl+Q to quit. When piped or called inside a non-interactive script, running `spine` with no command exits with a usage error.
+Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `u` sends an update or answer, `t` tests a live decision, `p` pauses or resumes, `r` refreshes, `/` opens commands, `Ctrl+L` clears the screen, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
 
 ## Signing in and out
 
@@ -76,58 +80,92 @@ Spine accessible: yes
 
 The credentials directory is created with mode `700` and the file with mode `600`. The Python SDK reads the same file, so one login works for both tools.
 
-## Tasks and worlds
+## Projects and experiences
 
-Create a task with a single plain-language prompt or with structured fields (`--goal`, `--success`, `--current-method`, `--constraints`, and `--instructions`). A prompt task can start training on its own, or you can attach `--data` and `--knowledge` files.
-
-```sh
-spine task create --prompt "Assign each delivery vehicle to incoming orders to cut late deliveries without overtime."
-```
-
-To inspect catalog worlds available to your organization and attach one to a task, run:
+A **Project** holds durable shared context (domain rules, terminology, constraints) for related work. An **Experience** belongs to a project, starts learning immediately by default, absorbs conversational updates and new files over time, and promotes improved versions to live serving.
 
 ```sh
-spine task worlds
-spine task create --prompt "Dispatch battery storage to lower peak cost." --world peak-store-r1
+spine project create "Logistics" \
+  --summary "Fleet routing and inventory decisions" \
+  --context-file company-rules.md
+spine project use logistics
+
+spine experience create "Delivery routing" \
+  --brief "Assign each order to a vehicle to reduce late deliveries without overtime." \
+  --current-method "The nearest free vehicle takes the order." \
+  --success-criteria "Minimize late deliveries while keeping overtime hours at zero." \
+  --constraints "No vehicle exceeds its weight capacity." \
+  --file orders.csv \
+  --context-file dispatch-rules.md
 ```
 
-Single-prompt tasks, `--world`, and `spine task worlds` require `spine` 0.8.0 or later. Native `/worlds` listing in the full-screen interface requires `spine` 0.8.1 or later.
+Use `--no-start` to create an experience in the `idle` stage before starting it. Files are uploaded straight from your machine to storage through a signed link; your Spine API key is never sent to storage.
 
-### Importing traces and datasets
-
-Pull production traces, spans, and scores from Langfuse or LangSmith, or pull a split from Hugging Face Datasets, straight into a task (`spine` 0.9.0 or later):
+Follow progress in plain language, inspect the update journal, or send updates and answers to clarifying questions:
 
 ```sh
-spine task import langfuse TASK_ID --tag routing --min-score success=0.8
-spine task import langsmith TASK_ID --project support-router --only-scored
-spine task import hf DATASET TASK_ID --split train --limit 1000
+spine experience status EXPERIENCE_ID --watch
+spine experience update EXPERIENCE_ID "Cutoff time is 18:00 UTC." --kind answer
+spine experience history EXPERIENCE_ID --limit 20
 ```
 
-- **Local credentials only.** Provider keys (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`, `LANGSMITH_API_KEY`, `HF_TOKEN`) stay on your machine and are never sent to Spine or storage URLs.
-- **Redacted by default.** Langfuse and LangSmith imports strip raw prompt and output text by default, keeping structural I/O summaries, spans, latency/cost metrics, and scores. Pass `--include-io` to include raw text.
-- **Schema summary.** Uploading to a task writes both a normalized JSONL data file and a Markdown summary in `knowledge/`.
-- **Local export.** Pass `-o FILE` without a `TASK_ID` to write the normalized JSONL locally without signing in to Spine.
+Valid `--kind` values are `progress` (default), `blocker`, `goal_change`, `answer`, `feedback`, and `data`. By default, sending an update automatically resumes learning when `auto-resume` is enabled; pass `--no-resume` to record the update without resuming.
 
-## Training a task
-
-Start a training run and follow it until it finishes. Replace `TASK_ID` with your task ID. This command authorizes up to half a GPU-hour:
+### Lifecycle and budget controls
 
 ```sh
-spine run start TASK_ID --max-gpu-hours 0.5 --watch
-spine run watch RUN_ID
+spine experience pause EXPERIENCE_ID
+spine experience resume EXPERIENCE_ID --budget-cap 20
+spine experience archive EXPERIENCE_ID
+spine experience unarchive EXPERIENCE_ID
+
+spine experience state EXPERIENCE_ID \
+  --auto-serve true \
+  --auto-resume true \
+  --budget-cap 15 \
+  --run-budget 1.0 \
+  --idle-sleep-hours 24
 ```
 
-In an interactive terminal (`spine` 0.9.0 or later), `spine run watch` and `spine run start --watch` open the full-screen live training dashboard with iteration and GPU-hour budget bars, a Braille score chart against the baseline, throughput (`ep/s`), checkpoints, and live events. Press `q` to detach while the run keeps training on the server, `c` to request cancellation, `l` to view logs and evaluation details, or `?` for keys. When piped, scripted, or run with `-f json`, `watch` prints compact single-line updates or JSON instead.
+Archiving stops both active learning and live serving. Pass `--clear-budget-cap` or `--disable-idle-sleep` to remove those limits.
 
-Starting a run requires training access. Use `--profile` to set the trade-off between speed and depth. Accepted values are `balanced` by default, `fast` for quicker iterations, and `thorough` for deeper optimization. You can also pass `--world WORLD_ID` to override the task's world for a single run.
+## Importing traces and datasets
+
+Pull traces, spans, and scores from Langfuse or LangSmith, or pull a split from Hugging Face Datasets, straight into an experience:
 
 ```sh
-spine run start TASK_ID --max-gpu-hours 0.5 --profile thorough --watch
+spine experience import langfuse EXPERIENCE_ID --tag routing --min-score success=0.8
+spine experience import langsmith EXPERIENCE_ID --project support-router --only-scored
+spine experience import hf DATASET EXPERIENCE_ID --split train --limit 1000
 ```
 
-`--profile` requires `spine` 0.7.0 or later, and `--world` on `run start` requires `spine` 0.8.0 or later. The API no longer accepts older training flags (`--device`, `--algorithm`, `--optimizer`, `--precision`, and `--rollout-precision`). Run the install script again to update. See [the SDK example](sdk.md#start-a-training-run) for the result fields.
+- **Local credentials only.** Provider keys (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`, `LANGSMITH_API_KEY`, `LANGSMITH_ENDPOINT`, `HF_TOKEN`) stay on your machine and are never sent to Spine or storage URLs.
+- **Redacted by default.** Langfuse and LangSmith imports omit raw prompt and output text by default, keeping structural I/O summaries, spans, latency and cost metrics, and scores. Pass `--include-io` to include raw text.
+- **Schema summary.** Uploading to an experience writes both a normalized JSONL data file (`data`) and a Markdown schema summary (`context`). Pass `--no-summary` to skip the Markdown summary.
+- **Local export.** Pass `-o FILE` without an `EXPERIENCE_ID` to write the normalized JSONL locally without signing in to Spine.
 
-For custom tasks, the platform builds a practice environment from your prompt, instructions, and files, then checks whether it runs on GPUs. If that check finds an issue, the platform repairs the environment before training. If it still cannot run on GPUs, episodes run on CPUs while the model trains normally.
+## Live decisions, questions, and outcomes
+
+```sh
+spine decide EXPERIENCE_ID --state '{"stock": 4, "day": 2}' --effort fast
+spine ask EXPERIENCE_ID "Stock is at 4 on day 2. How much should I order?"
+spine outcome DECISION_ID --reward 1.5 --outcome '{"stockouts": 0}'
+```
+
+For stateful multi-step experiences, pass `--session-id`, `--reset-session` at episode boundaries, and optional `--feedback`. See [Serving an experience](serving.md) for all request and response fields.
+
+## Built-in MCP server
+
+`spine mcp` exposes 12 core `Project -> Experience` tools over stdio so Claude Desktop, Claude Code, Codex, and Antigravity can work directly with Spine:
+
+```json
+{
+  "command": "spine",
+  "args": ["mcp"]
+}
+```
+
+Exposed tools: `list_projects`, `create_project`, `get_project`, `update_project`, `list_experiences`, `create_experience`, `get_experience_status`, `update_experience`, `set_experience_state`, `decide`, `ask_experience`, and `report_outcome`.
 
 ## Billing
 
@@ -148,15 +186,15 @@ spine billing usage 2026-12-01T06:00:00Z 2026-12-01T18:00:00Z
 spine billing usage 2026-12-01 2026-12-08 --csv usage.csv
 ```
 
-Each row covers one hour, work type, GPU type, base model, session, and user, along with GPU-hours, active unit price, and cost. Table output displays the main columns and a total. CSV and JSON outputs include every field.
+Each row covers one hour, work type, GPU type, session, and user, along with GPU-hours, active unit price, and cost. Table output displays the main columns and a total. CSV and JSON outputs include every field.
 
 ## Output for scripts
 
-Pass `-f json` to print the raw server response as JSON instead of a table:
+Pass `-f json` (or `--json`) to print JSON instead of a table:
 
 ```sh
 spine -f json auth whoami
-spine -f json billing balance | python3 -c 'import json,sys; print(json.load(sys.stdin)["balance_micros"])'
+spine --json billing balance | python3 -c 'import json,sys; print(json.load(sys.stdin)["balance_micros"])'
 ```
 
 JSON responses return money in two fields, an exact integer count of micro-dollars (millionths of a dollar) and a formatted decimal string. Sum the integer micro-dollar fields in scripts.
@@ -178,8 +216,16 @@ Command results go to standard output. Interactive prompts, progress bars, and e
 | `SPINE_BASE_URL` | `https://api.mythein.com` | Base URL of the API |
 | `SPINE_CONSOLE_URL` | `https://mythein.com` | Base URL of the console used in printed links |
 | `SPINE_CREDENTIALS_FILE` | `~/.spine/credentials.json` | Path to the stored credentials file |
+| `NO_COLOR` | unset | Render monochrome output in the CLI and TUI |
+| `REDUCED_MOTION` | unset | Render a static mascot frame in the TUI |
+| `LANGFUSE_PUBLIC_KEY` | none | Langfuse public key for `spine experience import langfuse` |
+| `LANGFUSE_SECRET_KEY` | none | Langfuse secret key for `spine experience import langfuse` |
+| `LANGFUSE_HOST` | `https://cloud.langfuse.com` | Langfuse host URL |
+| `LANGSMITH_API_KEY` | none | LangSmith API key for `spine experience import langsmith` |
+| `LANGSMITH_ENDPOINT` | `https://api.smith.langchain.com` | LangSmith API URL |
+| `HF_TOKEN` | none | Hugging Face token for private or gated Hub datasets |
 
-An empty environment variable counts as unset. `spine` refuses to send an API key over plain HTTP to a remote host and never follows redirects with an Authorization header.
+An empty environment variable counts as unset. `spine` refuses to send an API key over plain HTTP to a remote host and never follows redirects with an X-API-Key header.
 
 ## Updating and removing
 

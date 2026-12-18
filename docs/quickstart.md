@@ -1,6 +1,6 @@
 # Quickstart
 
-Install `spine`, sign in, and run your first request against the Spine API.
+Install `spine` `0.10.0`, sign in, and run your first request against the Spine API.
 
 ## 1. Make an account and an API key
 
@@ -22,7 +22,7 @@ The script installs `spine` in `~/.local/bin`. If that directory is not on your 
 spine version
 ```
 
-Other installation methods, including building from source, are listed in the [spine README](https://github.com/mythein/spine#install).
+Other installation methods, including pinning `SPINE_VERSION=0.10.0` or building from source, are listed in the [spine README](https://github.com/mythein/spine#install).
 
 ## 3. Sign the tool in
 
@@ -38,7 +38,7 @@ The command prints a link that creates a key named after your machine, then prom
 Logged in as you@example.com (Your organization). Stored API key 'laptop' as the default credential.
 ```
 
-You can also run `spine` with no arguments to open the [full-screen interface](cli.md#the-full-screen-interface). It signs you in the same way, gives you a `/` command menu for tasks, worlds, imports, runs, and models, and opens a live Braille dashboard when watching a training run.
+You can also run `spine` with no arguments to open the [full-screen interface](cli.md#the-full-screen-interface). It signs you in the same way, greets you with the animated Braille Mythein mascot, opens a Projects and Experiences workspace, and provides a `/` command menu.
 
 ## 4. Make a first request
 
@@ -59,9 +59,22 @@ spine auth whoami
 └─────────────────┴──────────────────────────────────────┘
 ```
 
-If your email address appears, the connection works.
+If your email address appears, the connection works. Create a project and set it as the default for your current folder:
 
-## 5. Run the same request from Python
+```sh
+spine project create "Logistics" --summary "Fleet routing and inventory decisions"
+spine project use logistics
+```
+
+Then start your first always-on experience:
+
+```sh
+spine experience create "Delivery routing" \
+  --brief "Assign each order to a vehicle to reduce late deliveries without overtime." \
+  --current-method "The nearest free vehicle takes the order."
+```
+
+## 5. Run the same check from Python
 
 Install the Python SDK:
 
@@ -94,5 +107,6 @@ spine auth status
 
 ## Next
 
-- [Command-line tool](cli.md) covers tasks, worlds, training runs, billing, and output formats.
+- [Command-line tool](cli.md) covers projects, experiences, the TUI, imports, `spine mcp`, billing, and output formats.
 - [Python SDK](sdk.md) documents `spine.Client` in full.
+- [Serving an experience](serving.md) shows how to call `decide`, `ask`, and `outcome`.

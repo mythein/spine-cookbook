@@ -52,7 +52,7 @@ nav:
   - Guides:
       - Command-line tool: cli.md
       - Python SDK: sdk.md
-      - Serving a model: serving.md
+      - Serving an experience: serving.md
   - Examples: examples.md
   - Support: support.md
 

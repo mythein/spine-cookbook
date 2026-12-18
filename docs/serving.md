@@ -1,90 +1,74 @@
-# Serving a model
+# Serving an experience
 
-A finished training run produces a model. Serving turns that model on so your software can request decisions from it. You can turn serving on and off at any time without deleting the model.
+When an experience produces a version that improves on your current method, Spine can serve it so your software can request structured decisions or ask plain-language questions. By default, `auto_serve` is enabled so new winning versions go live automatically. You can also turn serving on and off at any time without archiving the experience.
 
-> **Where this stands.** Model serving is not open to all accounts yet. The commands, SDK methods, and API endpoints on this page are already available in `spine` 0.3.0 and later. Until serving opens for your organization, turning a model on returns "Serving is not open yet." and starts nothing.
+> **Where this stands.** Live serving is enabled gradually across organizations. The commands, SDK methods, and HTTP routes on this page are part of `spine` `0.10.0`.
 
 ## The short version
 
 ```sh
-spine model list                                  # list trained models
-spine model serve MODEL_ID                        # turn serving on
-spine model list --served                         # list models currently served
-spine model decide MODEL_ID --state @state.json   # request a decision
-spine model stop MODEL_ID                         # turn serving off while keeping the model
+spine experience list                               # list experiences
+spine experience status EXPERIENCE_ID               # inspect stage, schemas, and serving status
+spine experience serve EXPERIENCE_ID                # turn live serving on
+spine decide EXPERIENCE_ID --state @state.json      # request a decision
+spine outcome DECISION_ID --reward 1.5              # report what happened
+spine experience stop-serving EXPERIENCE_ID         # turn live serving off
 ```
 
-`spine model enable` and `spine model disable` are aliases for `serve` and `stop`. The console **Models** page displays the same models and serving controls.
-
-## 1. Inspect the model
+## 1. Inspect the experience
 
 ```sh
-spine model info MODEL_ID
+spine experience status EXPERIENCE_ID
 ```
 
-The output shows training duration, practice volume, evaluation scores against your baseline on unseen scenarios, and two JSON schemas:
+The output shows the current `stage`, plain-language `summary`, `improvement` verdict, serving status, budget usage, clarifying questions (if any), and two JSON schemas under `interface`:
 
-- **State schema.** The situation you send to the model as JSON.
-- **Decision schema.** The action object the model returns.
-
-Those two schemas define the entire model interface and use the field names from your task data.
-
-You can only serve a model that beat your baseline. A model that did not beat the baseline stays stored so you can inspect its metrics, but it cannot be served.
+- **Input schema (`input_schema`).** The state JSON object you send to `decide`.
+- **Output schema (`output_schema`).** The action object returned by `decide`.
 
 ## 2. Turn serving on
 
 ```sh
-spine model serve MODEL_ID
+spine experience serve EXPERIENCE_ID
 ```
 
-The model transitions from `Starting` to `Served`. Check status with `spine model info`, or list active models with `spine model list --served`. In Python:
+The serving status transitions from `starting` to `live`. Check status with `spine experience status EXPERIENCE_ID`. In Python:
 
 ```python
 import spine
 
 client = spine.Client()
-client.serve_model(model_id)
-client.model(model_id)["serving"]["status"]     # "starting", then "on"
-client.models(served=True)                      # active models
+exp = client.experiences.get(experience_id)
+exp.serve()
+exp.status().serving.status     # "starting", then "live"
 ```
 
-An organization can serve up to two models at the same time. Stop one model before serving a third.
-
-### Standard or low latency
-
-Models serve in the `standard` tier unless you request `low-latency` when turning serving on:
+To control automatic serving or automatic idle sleep:
 
 ```sh
-spine model serve MODEL_ID --latency-tier low-latency
+spine experience state EXPERIENCE_ID --auto-serve true --idle-sleep-hours 24
 ```
 
 ```python
-client.serve_model(model_id, latency_tier="low-latency")
-client.model(model_id)["serving"]["latency_tier"]   # "low-latency"
+exp.set_state(auto_serve=True, idle_sleep_hours=24)
 ```
-
-- `standard`, the default, runs the trained model as saved.
-- `low-latency` runs faster on compatible hardware. The model stays in `Starting` until compatible hardware is available.
-
-Both tiers use the same stored model, so you can switch between them by stopping the model and serving it again. Because `low-latency` can choose a different action on a small fraction of states, compare both tiers on your own test states before switching production traffic. `--latency-tier` requires `spine` 0.7.0 or later.
 
 ## 3. Request a decision
 
-Use `decide` from application code. You send a state JSON object and receive the model's action in milliseconds without calling a language model.
+Use `decide` from application code. You send a state JSON object matching `input_schema` and receive an action in milliseconds without calling a language model.
 
 ```sh
-spine model decide MODEL_ID --state '{"stock": 4, "day": 2}'
-spine model decide MODEL_ID --state @state.json
-cat state.json | spine model decide MODEL_ID --state -
+spine decide EXPERIENCE_ID --state '{"stock": 4, "day": 2}'
+spine decide EXPERIENCE_ID --state @state.json
+cat state.json | spine decide EXPERIENCE_ID --state -
 ```
 
 ```python
-answer = client.decide(model_id, {"stock": 4, "day": 2})
-answer["action"]          # action in the model's decision schema
-answer["confidence"]      # number between 0 and 1
+answer = exp.decide({"stock": 4, "day": 2})
+answer["action"]          # action in output_schema
+answer["confidence"]      # number between 0 and 1, or None
 answer["alternatives"]    # other candidate actions with probabilities
-answer["value"]           # expected outcome
-answer["policy_top"]      # top actions sorted best first with probabilities
+answer["value"]           # expected outcome when reported
 answer["decision_id"]     # identifier used to report the outcome
 answer["latency_ms"]      # server latency in milliseconds when reported
 ```
@@ -92,23 +76,19 @@ answer["latency_ms"]      # server latency in milliseconds when reported
 Over HTTP from any language:
 
 ```sh
-curl https://api.mythein.com/v1/models/MODEL_ID/decide \
-  -H "Authorization: Bearer $SPINE_API_KEY" \
+curl https://api.mythein.com/v1/experiences/EXPERIENCE_ID/decide \
+  -H "X-API-Key: $SPINE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"state": {"stock": 4, "day": 2}}'
 ```
 
 ```json
 {
-  "model": "MODEL_ID",
+  "experience_id": "EXPERIENCE_ID",
   "decision_id": "7d3c9a52-1f0e-4c6b-9a5e-2b8d4f1e6a90",
   "action": {"order_cases": 3},
   "confidence": 0.82,
   "alternatives": [
-    {"action": {"order_cases": 3}, "probability": 0.82},
-    {"action": {"order_cases": 2}, "probability": 0.11}
-  ],
-  "policy_top": [
     {"action": {"order_cases": 3}, "probability": 0.82},
     {"action": {"order_cases": 2}, "probability": 0.11}
   ],
@@ -117,30 +97,52 @@ curl https://api.mythein.com/v1/models/MODEL_ID/decide \
 }
 ```
 
-**Effort level.** Set `effort` to control how much computation the model spends on one decision. Supported values are `fast` for the lowest latency, `standard` by default, and `deep` for a more thorough search that takes longer.
+### Effort level
+
+Set `effort` to control how much compute is spent on one decision: `fast` for the lowest latency, `standard` (default), or `deep` for a more thorough choice.
 
 ```sh
-spine model decide MODEL_ID --state @state.json --effort fast
+spine decide EXPERIENCE_ID --state @state.json --effort fast
 ```
 
 ```python
-client.decide(model_id, state, effort="fast")
+exp.decide(state, effort="fast")
 ```
 
-`--effort` requires `spine` 0.7.0 or later. The API refuses `search_budget_ms`, which earlier versions used.
+### Shadow comparison
 
-**Shadow comparison.** Include `taken` alongside `state` to pass the action your current system chose. The response adds `agrees_with_taken` so you can evaluate the model beside your current method before acting on its output.
+Include `taken` alongside `state` to pass the action your current system chose. The response adds `agrees_with_taken` so you can compare the live experience beside your existing method before switching traffic.
 
 ```sh
-spine model decide MODEL_ID --state @state.json --taken '{"order_cases": 0}'
+spine decide EXPERIENCE_ID --state @state.json --taken '{"order_cases": 0}'
 ```
 
-The `/decide` endpoint accepts `state`, optional `taken`, and optional `effort`. Any other field is rejected.
+### Stateful multi-step sessions
 
-**Reporting outcomes.** After a decision plays out, send its `reward` in your task's score units, an arbitrary `outcome` JSON payload, or both. You can report one outcome per `decision_id`. Outcomes stay private to your organization so you can monitor performance and inform future training runs.
+When `status.serving.supports_sessions` is `True`, pass `session_id` (1 to 64 ASCII characters: letters, digits, `.`, `_`, `:`, `-`) across sequential steps. Pass `reset_session` at episode boundaries, and optional `feedback` (when `supports_feedback` is `True`) using any subset of `prev_reward`, `prev_trial_done`, `trial_idx`, `trial_tick`, and `prev_action`:
 
 ```sh
-spine model outcome DECISION_ID --reward -2 --outcome '{"late_deliveries": 2}'
+spine decide EXPERIENCE_ID \
+  --state @state.json \
+  --session-id store-1 \
+  --feedback '{"prev_reward": 1.0, "prev_trial_done": false}'
+```
+
+```python
+exp.decide(
+    state,
+    session_id="store-1",
+    reset_session=False,
+    feedback={"prev_reward": 1.0, "prev_trial_done": False},
+)
+```
+
+### Reporting outcomes
+
+After a decision plays out, send its `reward` (a finite number in your score units), an `outcome` JSON payload, or both. You can report one outcome per `decision_id`. Outcomes stay private to your organization.
+
+```sh
+spine outcome DECISION_ID --reward -2 --outcome '{"late_deliveries": 2}'
 ```
 
 ```python
@@ -149,72 +151,59 @@ client.report_outcome(answer["decision_id"], reward=-2, outcome={"late_deliverie
 
 ```sh
 curl https://api.mythein.com/v1/outcomes \
-  -H "Authorization: Bearer $SPINE_API_KEY" \
+  -H "X-API-Key: $SPINE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"decision_id": "7d3c9a52-1f0e-4c6b-9a5e-2b8d4f1e6a90", "reward": -2}'
 ```
 
 ## 4. Ask a question in words
 
-Use the chat endpoint for people and chat tools. It follows the OpenAI Chat Completions format, so any OpenAI client works when pointed at `https://api.mythein.com/v1` with your Spine API key and `MODEL_ID`:
-
-```python
-from openai import OpenAI
-
-client = OpenAI(base_url="https://api.mythein.com/v1", api_key="<your Spine API key>")
-answer = client.chat.completions.create(
-    model="MODEL_ID",
-    messages=[{"role": "user", "content": "Stock is at 4 on day 2. How much should I order?"}],
-)
-print(answer.choices[0].message.content)
-```
+When `status.serving.supports_chat` is `True`, use `ask` for plain-language explanations backed by the live experience's decision:
 
 ```sh
-spine model ask MODEL_ID "Stock is at 4 on day 2. How much should I order?"
+spine ask EXPERIENCE_ID "Stock is at 4 on day 2. How much should I order?"
 ```
 
 ```python
-answer = client.ask(model_id, "Stock is at 4 on day 2. How much should I order?")
-answer["choices"][0]["message"]["content"]
-answer["decision"]        # underlying decision used to generate the text
+reply = exp.ask("Stock is at 4 on day 2. How much should I order?")
+print(reply["answer"])
+print(reply.get("decision"))   # underlying decision used to generate the text
 ```
 
-The explanation comes directly from the model's decision, and every figure matches either your input or the returned `decision` object. If your message omits required state fields, the reply asks for the missing values and omits `decision`.
+Over HTTP:
 
-Keep two constraints in mind:
+```sh
+curl https://api.mythein.com/v1/experiences/EXPERIENCE_ID/ask \
+  -H "X-API-Key: $SPINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question": "Stock is at 4 on day 2. How much should I order?"}'
+```
 
-- Word answers take tens of seconds. Application code that only needs the action should call `decide`.
-- Setting `stream: true` is accepted, and the complete reply arrives in one chunk.
-
-`spine model info` reports whether a served model accepts word questions under "Questions in words". When it reports No, `decide` still works.
-
-The same OpenAI-compatible route is also mounted at `https://api.mythein.com/oai/api/v1`. Both routes accept credentials via `Authorization: Bearer` or `X-API-Key`.
+Word answers take longer than `decide`. Application code that only needs the action should call `decide`.
 
 ## 5. Turn serving off
 
 ```sh
-spine model stop MODEL_ID
+spine experience stop-serving EXPERIENCE_ID
 ```
 
 ```python
-client.stop_model(model_id)
+exp.stop_serving()
 ```
 
-Stopping a model halts serving while keeping the trained model stored so you can serve it again later. To delete a model permanently, stop it first and then run `spine model delete MODEL_ID`.
+Stopping serving halts live traffic while keeping the experience and its learned state intact so you can serve it again later. To stop both learning and serving and move the experience out of active views, run `spine experience archive EXPERIENCE_ID` (or `exp.archive()`).
 
 ## When a request is refused
 
 | Response | Meaning |
 | --- | --- |
 | `401` | The API key is missing or invalid. |
-| `403` "Serving is not open yet." | Serving is not enabled for your organization yet. |
-| `404` | No model with that ID exists in your organization. Keys from another organization receive `404`. |
-| `409` "The model is not being served." | Turn serving on before calling `decide` or `ask`. |
-| `409` on `serve` | The model did not beat the baseline, or two models are already served. |
-| `422` "The state is not in the form this model takes" | Compare your JSON payload against the state schema in `spine model info`. |
-| `422` on another field | `/decide` accepts only `state`, `taken`, and `effort`. |
-| `503` "The model did not answer. Try again." | Retry the request. If it keeps failing, stop and serve the model again. |
+| `403` | Live serving is not enabled for your organization yet. |
+| `404` | No experience with that ID exists in your organization. Keys from another organization receive `404`. |
+| `409` | The experience is not currently live, or does not yet have a version ready to serve. |
+| `422` | Compare your JSON payload against `interface.input_schema` in `spine experience status`, or check allowed option fields. |
+| `503` | The live experience did not answer. Retry, or stop and re-enable serving if it persists. |
 
 ## What you can and cannot see
 
-The API exposes training duration, practice volume, GPU-hours, evaluation metrics, state and decision schemas, serving status, and decision counts. Model weight files and internal runtime infrastructure are not exposed in API responses.
+The API exposes plain-language stage summaries, improvement verdicts, input and output JSON schemas, serving status, decision counts, update journals, uploaded file metadata, and GPU-hour budget usage. Internal training artifacts and runtime infrastructure are not exposed in API responses.

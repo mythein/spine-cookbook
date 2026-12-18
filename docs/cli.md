@@ -7,10 +7,17 @@ spine [-f table|json] <command>
 | Command | What it does |
 | --- | --- |
 | `spine` | Open the full-screen interface in a terminal |
-| `spine auth login` | Store an API key on this machine |
+| `spine auth login [--add]` | Store an API key on this machine (`--add` keeps existing keys) |
+| `spine auth list` | List stored API keys and organizations on this machine |
+| `spine auth switch SELECTOR` | Switch the active default stored organization credential |
 | `spine auth logout [--revoke]` | Remove the stored key |
 | `spine auth status` | Check that a key is available and accepted by the server |
-| `spine auth whoami` | Show the user and organization for the active key |
+| `spine auth whoami` | Show the user, organization, type, and role for the active key |
+| `spine org info` | Show the active organization, type, role, and member count |
+| `spine org list` | List organizations you belong to and pending invitations |
+| `spine org members` | List teammates (and pending invites for owners/admins) |
+| `spine org invite EMAIL [--role member\|admin]` | Invite a teammate to the active organization |
+| `spine org revoke-invite INVITE_ID` | Revoke a pending invitation |
 | `spine project list [--include-archived]` | List projects in your organization |
 | `spine project create [NAME] --summary TEXT [--context TEXT \| --context-file FILE] [--slug SLUG]` | Create a persistent project with shared context |
 | `spine project info [PROJECT]` | Show a project's saved context and its experiences |
@@ -49,7 +56,7 @@ Running `spine` with no arguments in a terminal opens the full-screen interface 
 - **Signing in.** When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
 - **Workspace overview.** A minimal aperture header and overview card summarize total projects, total experiences, currently live experiences, and the latest activity.
 - **Projects, Experiences, and live training dashboard.** Browse projects and experiences side by side, inspect inline telemetry and learned takeaways, press `w` or `Enter` to open the live Braille training dashboard (progress bars, actors, rollouts, simulations, `ep/s`, score curves, checkpoints, events, and learned takeaways), and test live decisions.
-- **Commands.** Type `/` to open the command palette (`/workspace`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/balance`, `/prices`, `/usage`, `/whoami`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list` or `experience status ID`.
+- **Commands.** Type `/` to open the command palette (`/workspace`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/org`, `/members`, `/switch [org]`, `/balance`, `/prices`, `/usage`, `/whoami`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list` or `experience status ID`.
 
 Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `w` or `Enter` watches the live training dashboard, `u` sends an update or answer, `t` tests a live decision, `p` pauses or resumes, `r` refreshes, `/` opens commands, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
 
@@ -61,7 +68,15 @@ Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `w` or `Enter` 
 printf '%s\n' "$MY_KEY" | spine auth login
 ```
 
-`spine` checks the key with the server before saving it. If a key is already stored, `spine auth login` refuses to overwrite it until you run `spine auth logout`.
+`spine` checks the key with the server before saving it. If a key is already stored, `spine auth login` refuses to overwrite it unless you pass `--add` (to keep multiple organization keys side by side) or run `spine auth logout` first.
+
+Use `spine auth list` to see all stored credentials and `spine auth switch <selector>` (matching a key ID, key name, organization ID, or organization name) to change the active default workspace:
+
+```sh
+spine auth login --add
+spine auth list
+spine auth switch "Acme Labs"
+```
 
 `spine auth logout` deletes the stored key from your machine without revoking it on the server, and prints the console link where you can revoke it. `spine auth logout --revoke` removes the local copy and revokes the key on the server for every machine that uses it.
 
@@ -71,7 +86,19 @@ Use `spine auth status` in scripts. It exits with a non-zero code when no key is
 $ spine auth status
 Credentials available: yes
 Spine accessible: yes
+Organization: Acme Labs
+Type: organization
+Role: owner
 ```
+
+## Organizations and team members
+
+Every Mythein account starts with a personal workspace (`personal`) or a shared organization (`organization`). API keys are scoped to one organization.
+
+- **Inspect your organizations:** `spine org info` shows the active organization, type, role, and member count; `spine org list` lists all memberships and any pending invitations sent to your email.
+- **View teammates:** `spine org members` lists members and roles in the active organization (plus pending invitations when you are an `owner` or `admin`).
+- **Invite and revoke:** `spine org invite teammate@example.com --role member` (or `--role admin` as an `owner`) creates a 7-day invitation and prints a copyable invite link. Cancel an unaccepted invite with `spine org revoke-invite INVITE_ID`.
+- **Switch in the TUI:** The header shows `[Organization]` (or `[Organization · role]` for shared organizations). Use `/org`, `/members`, and `/switch <org>` inside the full-screen interface.
 
 ## Which key is used
 

@@ -43,9 +43,10 @@ spine [-f table|json] <command>
 | `spine billing prices` | Show the price of each GPU type per GPU-hour |
 | `spine billing usage START END [--csv PATH]` | Show hourly GPU usage and cost (max 14 days) |
 | `spine mcp` | Start the stdio MCP server (12 core tools) |
+| `spine update [--check]` | Check for and install updates to `spine` |
 | `spine version` | Show the installed version of `spine` |
 
-`spine exp` is a shorthand alias for `spine experience`. Run `spine <command> --help` for full flag details. Install or update `spine` using the script in the [quickstart](quickstart.md#2-install-the-command-line-tool).
+`spine exp` is a shorthand alias for `spine experience`. Run `spine <command> --help` for full flag details. Interactive runs check for updates in the background; run `spine update` to update manually or follow the [quickstart](quickstart.md#2-install-the-command-line-tool) to install.
 
 ## The full-screen interface
 
@@ -56,7 +57,7 @@ Running `spine` with no arguments in a terminal opens the full-screen interface 
 - **Signing in.** When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
 - **Workspace overview.** A minimal aperture header and overview card summarize total projects, total experiences, currently live experiences, and the latest activity.
 - **Projects, Experiences, and live training dashboard.** Browse projects and experiences side by side, inspect inline telemetry and learned takeaways, press `w` or `Enter` to open the live Braille training dashboard (progress bars, actors, rollouts, simulations, `ep/s`, score curves, checkpoints, events, and learned takeaways), and test live decisions.
-- **Commands.** Type `/` to open the command palette (`/workspace`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/org`, `/members`, `/switch [org]`, `/balance`, `/prices`, `/usage`, `/whoami`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list` or `experience status ID`.
+- **Commands.** Type `/` to open the command palette (`/workspace`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/org`, `/members`, `/switch [org]`, `/balance`, `/prices`, `/usage`, `/whoami`, `/update`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list` or `experience status ID`.
 
 Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `w` or `Enter` watches the live training dashboard, `u` sends an update or answer, `t` tests a live decision, `p` pauses or resumes, `r` refreshes, `/` opens commands, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
 
@@ -243,6 +244,7 @@ Command results go to standard output. Interactive prompts, progress bars, and e
 | `SPINE_BASE_URL` | `https://api.mythein.com` | Base URL of the API |
 | `SPINE_CONSOLE_URL` | `https://mythein.com` | Base URL of the console used in printed links |
 | `SPINE_CREDENTIALS_FILE` | `~/.spine/credentials.json` | Path to the stored credentials file |
+| `SPINE_NO_AUTO_UPDATE` | unset | Set to `1` to disable automatic background update checks and installs |
 | `NO_COLOR` | unset | Render monochrome output in the CLI and TUI |
 | `LANGFUSE_PUBLIC_KEY` | none | Langfuse public key for `spine experience import langfuse` |
 | `LANGFUSE_SECRET_KEY` | none | Langfuse secret key for `spine experience import langfuse` |
@@ -255,4 +257,15 @@ An empty environment variable counts as unset. `spine` refuses to send an API ke
 
 ## Updating and removing
 
-Run the install script again to update `spine`. To uninstall it, delete `~/.local/bin/spine`. Run `spine auth logout` first or delete `~/.spine` to remove stored credentials.
+Check for or install the latest stable release manually:
+
+```sh
+spine update --check
+spine update
+```
+
+`spine update` downloads the release archive for your platform over HTTPS, verifies its published SHA-256 checksum before unpacking, validates the new binary, and replaces `spine` atomically.
+
+Interactive CLI and TUI sessions also check for updates quietly in the background every 6 hours and install newer stable releases for the next launch when the install directory is writable. Background updates are disabled automatically for `spine mcp`, `spine update`, `spine version`, `--json` / `-f json`, and piped output. To disable background updates everywhere, set `SPINE_NO_AUTO_UPDATE=1`. Inside the full-screen interface, run `/update` (or `/update --check`).
+
+To uninstall `spine`, delete `~/.local/bin/spine`. Run `spine auth logout` first or delete `~/.spine` to remove stored credentials and update state.

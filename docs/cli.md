@@ -39,6 +39,7 @@ spine [-f table|json] <command>
 | `spine decide ID --state JSON\|@FILE\|-` | Request a decision from a live experience (same as `spine experience decide`) |
 | `spine ask ID QUESTION` | Ask a live experience a question in plain language (same as `spine experience ask`) |
 | `spine outcome DECISION_ID [--reward N] [--outcome JSON\|@FILE\|-]` | Report what happened after a decision |
+| `spine usage [--days N] [--json]` | Show daily, 7-day, all-time, serving, and per-experience token usage (1..90 days) |
 | `spine billing balance` | Show the prepaid balance |
 | `spine billing prices` | Show the price of each GPU type per GPU-hour |
 | `spine billing usage START END [--csv PATH]` | Show hourly GPU usage and cost (max 14 days) |
@@ -55,11 +56,11 @@ Running `spine` with no arguments in a terminal opens the full-screen interface 
 ![Spine 0.10.0 terminal interface: workspace overview, Hugging Face dataset import, live Braille training dashboard with learned takeaways, and live serving query.](assets/interface/spine.gif)
 
 - **Signing in.** When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
-- **Workspace overview.** A minimal aperture header and overview card summarize total projects, total experiences, currently live experiences, and the latest activity.
-- **Projects, Experiences, and live training dashboard.** Browse projects and experiences side by side, inspect inline telemetry and learned takeaways, press `w` or `Enter` to open the live Braille training dashboard (progress bars, actors, rollouts, simulations, `ep/s`, score curves, checkpoints, events, and learned takeaways), and test live decisions.
-- **Commands.** Type `/` to open the command palette (`/workspace`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/org`, `/members`, `/switch [org]`, `/balance`, `/prices`, `/usage`, `/whoami`, `/update`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list` or `experience status ID`.
+- **Workspace overview.** The overview card pairs the half-block terminal companion with total projects, total experiences, which experiences are currently live with last-updated timestamps, Today/7d token usage, and the latest activity.
+- **Projects, Experiences, and live training dashboard.** Browse projects and experiences side by side, inspect inline telemetry and learned takeaways, press `w` or `Enter` to open the live training dashboard (smooth interpolated score curve with shaded fill, 4-level gridlines, baseline reference tag, best-checkpoint marker, Actors, Rollouts, Simulations, `ep/s`, checkpoints, events, and learned takeaways), press `g` (or `/usage`) to inspect day-by-day token and serving usage, and test live decisions.
+- **Commands.** Type `/` to open the command palette (`/workspace`, `/usage [--days N]`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/org`, `/members`, `/switch [org]`, `/balance`, `/prices`, `/whoami`, `/update`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list`, `usage --days 7`, or `experience status ID`.
 
-Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `w` or `Enter` watches the live training dashboard, `u` sends an update or answer, `t` tests a live decision, `p` pauses or resumes, `r` refreshes, `/` opens commands, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
+Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `w` or `Enter` watches the live training dashboard, `g` opens token usage, `u` sends an update or answer, `t` tests a live decision, `p` pauses or resumes, `r` refreshes, `/` opens commands, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
 
 ## Signing in and out
 

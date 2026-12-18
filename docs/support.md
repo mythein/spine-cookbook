@@ -24,6 +24,6 @@ Write to [hello@mythein.com](mailto:hello@mythein.com) for questions about your 
 | --- | --- |
 | "Authentication failed" | Run `spine auth status`. If the key was revoked, run `spine auth logout` and then `spine auth login`. |
 | Connection unavailable | Check your network connection and `SPINE_BASE_URL` if you set one. |
-| Serving is not open yet | Your key is valid, but live serving is not enabled for your organization yet. |
+| Serving is not open yet | Live serving is temporarily disabled on this server or for your organization. Try again later or contact support. |
 | An experience is in `needs_input` | Run `spine experience status EXPERIENCE_ID` to read its clarifying questions, then reply with `spine experience update EXPERIENCE_ID "..." --kind answer`. |
 | A command or flag is missing | Run `spine version` (current release is `0.10.0`) and update with the install script in the [quickstart](quickstart.md#2-install-the-command-line-tool). |

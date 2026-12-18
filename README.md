@@ -9,7 +9,7 @@ This repository contains guides and examples for `spine` `0.10.0` and the Traini
 
 You can read these guides as a website at **[cookbook.mythein.com](https://cookbook.mythein.com)**. The site adds search, dark mode, and a Markdown download button on every page.
 
-<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.10.0 full-screen terminal interface framed on a pastel art-gray backdrop: the sign-in screen, the empty workspace with the animated Braille Mythein mascot and speech bubble, creating a project and experience, the interactive Projects and Experiences workspace with plain-language status, clarifying questions, live serving, and test decisions.">
+<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.10.0 terminal interface framed on a limestone-grey backdrop: workspace overview, Hugging Face dataset import, live Braille training dashboard with learned takeaways, and live serving query.">
 
 ## Where things stand
 
@@ -20,7 +20,7 @@ Background training and live serving are enabled gradually across organizations.
 | Guide | What it covers |
 | --- | --- |
 | [Quickstart](docs/quickstart.md) | Install `spine`, sign in, and make your first request in about two minutes. |
-| [Command-line tool](docs/cli.md) | Every `spine` command, the full-screen TUI and animated mascot, imports, MCP server, and exit codes. |
+| [Command-line tool](docs/cli.md) | Every `spine` command, the full-screen TUI and live training dashboard, imports, MCP server, and exit codes. |
 | [Python SDK](docs/sdk.md) | `spine.Client`, projects, experiences, trace and dataset imports, credentials, and errors. |
 | [Serving an experience](docs/serving.md) | Turn live serving on and off, request decisions, ask plain-language questions, and report outcomes. |
 

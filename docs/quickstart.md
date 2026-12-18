@@ -38,7 +38,7 @@ The command prints a link that creates a key named after your machine, then prom
 Logged in as you@example.com (Your organization). Stored API key 'laptop' as the default credential.
 ```
 
-You can also run `spine` with no arguments to open the [full-screen interface](cli.md#the-full-screen-interface). It signs you in the same way, greets you with the animated Braille Mythein mascot, opens a Projects and Experiences workspace, and provides a `/` command menu.
+You can also run `spine` with no arguments to open the [full-screen interface](cli.md#the-full-screen-interface). It opens the Projects and Experiences workspace with an overview bar, live Braille training dashboard, and a `/` command menu.
 
 ## 4. Make a first request
 

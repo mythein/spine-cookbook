@@ -44,14 +44,14 @@ spine [-f table|json] <command>
 
 Running `spine` with no arguments in a terminal opens the full-screen interface (`spine` `0.10.0`).
 
-![Spine 0.10.0 full-screen terminal interface: the sign-in screen, the empty workspace with the animated Braille Mythein mascot and speech bubble, creating a project and experience, the interactive Projects and Experiences workspace with plain-language status, clarifying questions, live serving, and test decisions.](assets/interface/spine.gif)
+![Spine 0.10.0 terminal interface: workspace overview, Hugging Face dataset import, live Braille training dashboard with learned takeaways, and live serving query.](assets/interface/spine.gif)
 
 - **Signing in.** When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
-- **Empty workspace and animated mascot.** When you have no projects yet, a Unicode Braille Mythein mascot greets you with a calm, rotating speech bubble and quick-start hints. The mascot morphs smoothly across real session states (idle, loading, creating, learning, needs input, serving, paused, celebrate, and error) and respects `NO_COLOR` and `REDUCED_MOTION`.
-- **Projects and Experiences workspace.** Browse projects and experiences side by side, read plain-language stage summaries and clarifying questions, inspect the update journal, and test live decisions. A compact animated mascot in the header mirrors the active workspace state and hides automatically on very small terminals.
+- **Workspace overview.** A minimal aperture header and overview card summarize total projects, total experiences, currently live experiences, and the latest activity.
+- **Projects, Experiences, and live training dashboard.** Browse projects and experiences side by side, inspect inline telemetry and learned takeaways, press `w` or `Enter` to open the live Braille training dashboard (progress bars, actors, rollouts, simulations, `ep/s`, score curves, checkpoints, events, and learned takeaways), and test live decisions.
 - **Commands.** Type `/` to open the command palette (`/workspace`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/balance`, `/prices`, `/usage`, `/whoami`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list` or `experience status ID`.
 
-Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `u` sends an update or answer, `t` tests a live decision, `p` pauses or resumes, `r` refreshes, `/` opens commands, `Ctrl+L` clears the screen, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
+Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `w` or `Enter` watches the live training dashboard, `u` sends an update or answer, `t` tests a live decision, `p` pauses or resumes, `r` refreshes, `/` opens commands, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
 
 ## Signing in and out
 
@@ -217,7 +217,6 @@ Command results go to standard output. Interactive prompts, progress bars, and e
 | `SPINE_CONSOLE_URL` | `https://mythein.com` | Base URL of the console used in printed links |
 | `SPINE_CREDENTIALS_FILE` | `~/.spine/credentials.json` | Path to the stored credentials file |
 | `NO_COLOR` | unset | Render monochrome output in the CLI and TUI |
-| `REDUCED_MOTION` | unset | Render a static mascot frame in the TUI |
 | `LANGFUSE_PUBLIC_KEY` | none | Langfuse public key for `spine experience import langfuse` |
 | `LANGFUSE_SECRET_KEY` | none | Langfuse secret key for `spine experience import langfuse` |
 | `LANGFUSE_HOST` | `https://cloud.langfuse.com` | Langfuse host URL |

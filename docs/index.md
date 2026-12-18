@@ -2,7 +2,7 @@
 
 This cookbook provides guides and examples for `spine` `0.10.0` and the Training Spine API by [Mythein](https://mythein.com). Spine organizes your work into persistent **Projects** and always-on **Experiences** that continuously learn from your data, accept plain-language updates, and serve live decisions. You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK. All of them live in [mythein/spine](https://github.com/mythein/spine).
 
-![Spine 0.10.0 full-screen terminal interface framed on a pastel art-gray backdrop: the sign-in screen, the empty workspace with the animated Braille Mythein mascot and speech bubble, creating a project and experience, the interactive Projects and Experiences workspace with plain-language status, clarifying questions, live serving, and test decisions.](assets/interface/spine-showcase.gif)
+![Spine 0.10.0 terminal interface framed on a limestone-grey backdrop: workspace overview, Hugging Face dataset import, live Braille training dashboard with learned takeaways, and live serving query.](assets/interface/spine-showcase.gif)
 
 !!! note "Where things stand"
 
@@ -13,7 +13,7 @@ This cookbook provides guides and examples for `spine` `0.10.0` and the Training
 | Guide | What it covers |
 | --- | --- |
 | [Quickstart](quickstart.md) | Install `spine`, sign in, and make your first request in about two minutes. |
-| [Command-line tool](cli.md) | Every `spine` command, the full-screen TUI with the animated mascot, trace imports, `spine mcp`, and exit codes. |
+| [Command-line tool](cli.md) | Every `spine` command, the full-screen TUI and live training dashboard, trace imports, `spine mcp`, and exit codes. |
 | [Python SDK](sdk.md) | `spine.Client`, projects, experiences, imports, decisions, credentials, and errors. |
 | [Serving an experience](serving.md) | Turn live serving on and off, request decisions, ask plain-language questions, and report outcomes. |
 | [Examples](examples.md) | Short Python programs you can run after the quickstart. |

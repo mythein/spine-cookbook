@@ -1,0 +1,6 @@
+{#- English, with this site's own words for a few labels. -#}
+{% import "partials/languages/en.html" as fallback %}
+{% macro t(key) %}{{ {
+  "language": "en",
+  "toc": "On this page"
+}[key] or fallback.t(key) }}{% endmacro %}

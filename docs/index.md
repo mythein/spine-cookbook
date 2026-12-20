@@ -1,8 +1,8 @@
 # Spine cookbook
 
-This cookbook provides guides and examples for `spine` `0.12.0` and the Training Spine API by [Mythein](https://mythein.com). Spine organizes your work into persistent **Projects** and always-on **Experiences** that continuously learn from your data, accept plain-language updates, and serve live decisions. You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK. All of them live in [mythein/spine](https://github.com/mythein/spine).
+This cookbook provides guides and examples for `spine` `0.13.0` and the Training Spine API by [Mythein](https://mythein.com). Spine organizes your work into persistent **Projects** and always-on **Experiences** that continuously learn from your data, accept plain-language updates, and serve live decisions. You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK. All of them live in [mythein/spine](https://github.com/mythein/spine).
 
-![Spine 0.12.0 terminal interface framed on a factory-floor dot-grid backdrop: workspace overview, live dual-tone Braille superhuman learning curve crossing baseline on Lean 4 multi-step proof planning, live sub-millisecond serving decisions, and token usage.](assets/interface/spine-showcase.gif)
+![Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, live sub-millisecond serving decisions, and token usage.](assets/interface/spine-showcase.gif)
 
 !!! note "Where things stand"
 

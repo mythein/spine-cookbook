@@ -53,7 +53,7 @@ spine [-f table|json] <command>
 
 Running `spine` with no arguments in a terminal opens the full-screen interface (`spine` `0.10.0`).
 
-![Spine 0.10.0 terminal interface: workspace overview, Hugging Face dataset import, live Braille training dashboard with learned takeaways, and live serving query.](assets/interface/spine.gif)
+![Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live serving decisions, and token usage.](assets/interface/spine.gif)
 
 - **Signing in.** When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
 - **Workspace overview.** The overview card pairs the half-block terminal companion with total projects, total experiences, which experiences are currently live with last-updated timestamps, Today/7d token usage, and the latest activity.

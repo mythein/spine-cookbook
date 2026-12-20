@@ -9,7 +9,7 @@ This repository contains guides and examples for `spine` `0.10.0` and the Traini
 
 You can read these guides as a website at **[cookbook.mythein.com](https://cookbook.mythein.com)**. The site adds search, dark mode, and a Markdown download button on every page.
 
-<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.10.0 terminal interface framed on a limestone-grey backdrop: workspace overview, Hugging Face dataset import, live Braille training dashboard with learned takeaways, and live serving query.">
+<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live serving decisions, and token usage.">
 
 ## Where things stand
 

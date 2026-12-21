@@ -1,6 +1,6 @@
 # Serving an experience
 
-When an experience produces a version that improves on your current method, Spine can serve it so your software can request structured decisions or ask plain-language questions. By default, `auto_serve` is enabled so new winning versions go live automatically. You can also turn serving on and off at any time without archiving the experience.
+When an experience produces a version that improves on your current method, Spine can serve it so your software can request structured answers or ask plain-language questions. By default, `auto_serve` is enabled so new winning versions go live automatically. You can also turn serving on and off at any time without archiving the experience.
 
 > **Where this stands.** Live serving is enabled gradually across organizations. The commands, SDK methods, and HTTP routes on this page are part of `spine` `0.10.0`.
 
@@ -10,7 +10,7 @@ When an experience produces a version that improves on your current method, Spin
 spine experience list                               # list experiences
 spine experience status EXPERIENCE_ID               # inspect stage, schemas, and serving status
 spine experience serve EXPERIENCE_ID                # turn live serving on
-spine decide EXPERIENCE_ID --state @state.json      # request a decision
+spine decide EXPERIENCE_ID --state @state.json      # request an answer
 spine outcome DECISION_ID --reward 1.5              # report what happened
 spine experience stop-serving EXPERIENCE_ID         # turn live serving off
 ```
@@ -53,9 +53,9 @@ spine experience state EXPERIENCE_ID --auto-serve true --idle-sleep-hours 24
 exp.set_state(auto_serve=True, idle_sleep_hours=24)
 ```
 
-## 3. Request a decision
+## 3. Request an answer
 
-Use `decide` from application code. You send a state JSON object matching `input_schema` and receive an action in milliseconds without calling a language model.
+Use `decide` from application code. You send a state JSON object matching `input_schema` and receive its answer (`action`) in milliseconds.
 
 ```sh
 spine decide EXPERIENCE_ID --state '{"stock": 4, "day": 2}'
@@ -99,7 +99,7 @@ curl https://api.mythein.com/v1/experiences/EXPERIENCE_ID/decide \
 
 ### Effort level
 
-Set `effort` to control how much compute is spent on one decision: `fast` for the lowest latency, `standard` (default), or `deep` for a more thorough choice.
+Set `effort` to control how much thought goes into one answer: `fast` for the lowest latency, `standard` (default), or `deep` to look further ahead before answering.
 
 ```sh
 spine decide EXPERIENCE_ID --state @state.json --effort fast
@@ -119,7 +119,7 @@ spine decide EXPERIENCE_ID --state @state.json --taken '{"order_cases": 0}'
 
 ### Stateful multi-step sessions
 
-When `status.serving.supports_sessions` is `True`, pass `session_id` (1 to 64 ASCII characters: letters, digits, `.`, `_`, `:`, `-`) across sequential steps. Pass `reset_session` at episode boundaries, and optional `feedback` (when `supports_feedback` is `True`) using any subset of `prev_reward`, `prev_trial_done`, `trial_idx`, `trial_tick`, and `prev_action`:
+When `status.serving.supports_sessions` is `True`, pass `session_id` (1 to 64 ASCII characters: letters, digits, `.`, `_`, `:`, `-`) across sequential steps. Pass `reset_session` when a new run starts, and optional `feedback` (when `supports_feedback` is `True`) using any subset of `prev_reward`, `prev_trial_done`, `trial_idx`, `trial_tick`, and `prev_action`:
 
 ```sh
 spine decide EXPERIENCE_ID \
@@ -139,7 +139,7 @@ exp.decide(
 
 ### Reporting outcomes
 
-After a decision plays out, send its `reward` (a finite number in your score units), an `outcome` JSON payload, or both. You can report one outcome per `decision_id`. Outcomes stay private to your organization.
+After an answer plays out, send its `reward` (a finite number in your score units), an `outcome` JSON payload, or both. You can report one outcome per `decision_id`. Outcomes stay private to your organization.
 
 ```sh
 spine outcome DECISION_ID --reward -2 --outcome '{"late_deliveries": 2}'
@@ -158,7 +158,7 @@ curl https://api.mythein.com/v1/outcomes \
 
 ## 4. Ask a question in words
 
-When `status.serving.supports_chat` is `True`, use `ask` for plain-language explanations backed by the live experience's decision:
+When `status.serving.supports_chat` is `True`, use `ask` for plain-language explanations backed by the live experience's answer:
 
 ```sh
 spine ask EXPERIENCE_ID "Stock is at 4 on day 2. How much should I order?"
@@ -167,7 +167,7 @@ spine ask EXPERIENCE_ID "Stock is at 4 on day 2. How much should I order?"
 ```python
 reply = exp.ask("Stock is at 4 on day 2. How much should I order?")
 print(reply["answer"])
-print(reply.get("decision"))   # underlying decision used to generate the text
+print(reply.get("decision"))   # the structured answer the text explains
 ```
 
 Over HTTP:
@@ -206,4 +206,4 @@ Stopping serving halts live traffic while keeping the experience and its learned
 
 ## What you can and cannot see
 
-The API exposes plain-language stage summaries, improvement verdicts, input and output JSON schemas, serving status, decision counts, update journals, uploaded file metadata, and GPU-hour budget usage. Internal training artifacts and runtime infrastructure are not exposed in API responses.
+The API exposes plain-language stage summaries, improvement verdicts, input and output JSON schemas, serving status, answer counts, update journals, uploaded file metadata, and GPU-hour budget usage. Internal details of how experiences learn and run are not exposed in API responses.

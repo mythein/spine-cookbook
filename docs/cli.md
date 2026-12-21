@@ -36,9 +36,9 @@ spine [-f table|json] <command>
 | `spine experience archive ID` / `unarchive ID` | Archive or restore an experience |
 | `spine experience serve ID` / `stop-serving ID` | Turn live serving on or off ([Serving an experience](serving.md)) |
 | `spine experience state ID ...` | Update auto-serve, auto-resume, budget cap, run slice, or idle sleep |
-| `spine decide ID --state JSON\|@FILE\|-` | Request a decision from a live experience (same as `spine experience decide`) |
+| `spine decide ID --state JSON\|@FILE\|-` | Ask a live experience for an answer (same as `spine experience decide`) |
 | `spine ask ID QUESTION` | Ask a live experience a question in plain language (same as `spine experience ask`) |
-| `spine outcome DECISION_ID [--reward N] [--outcome JSON\|@FILE\|-]` | Report what happened after a decision |
+| `spine outcome DECISION_ID [--reward N] [--outcome JSON\|@FILE\|-]` | Report how an answer turned out |
 | `spine usage [--days N] [--json]` | Show daily, 7-day, all-time, serving, and per-experience token usage (1..90 days) |
 | `spine billing balance` | Show the prepaid balance |
 | `spine billing prices` | Show the price of each GPU type per GPU-hour |
@@ -53,14 +53,14 @@ spine [-f table|json] <command>
 
 Running `spine` with no arguments in a terminal opens the full-screen interface (`spine` `0.10.0`).
 
-![Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live serving decisions, and token usage.](assets/interface/spine.gif)
+![Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live answers, and token usage.](assets/interface/spine.gif)
 
 - **Signing in.** When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
 - **Workspace overview.** The overview card pairs the half-block terminal companion with total projects, total experiences, which experiences are currently live with last-updated timestamps, Today/7d token usage, and the latest activity.
-- **Projects, Experiences, and live training dashboard.** Browse projects and experiences side by side, inspect inline telemetry and learned takeaways, press `w` or `Enter` to open the live training dashboard (smooth interpolated score curve with shaded fill, 4-level gridlines, baseline reference tag, best-checkpoint marker, Actors, Rollouts, Simulations, `ep/s`, checkpoints, events, and learned takeaways), press `g` (or `/usage`) to inspect day-by-day token and serving usage, and test live decisions.
+- **Projects, Experiences, and live learning dashboard.** Browse projects and experiences side by side, inspect inline telemetry and learned takeaways, press `w` or `Enter` to open the live learning dashboard (smooth interpolated score curve with shaded fill, 4-level gridlines, baseline reference tag, best-checkpoint marker, Actors, Rollouts, Simulations, `ep/s`, checkpoints, events, and learned takeaways), press `g` (or `/usage`) to inspect day-by-day token and serving usage, and try live answers.
 - **Commands.** Type `/` to open the command palette (`/workspace`, `/usage [--days N]`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/org`, `/members`, `/switch [org]`, `/balance`, `/prices`, `/whoami`, `/update`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list`, `usage --days 7`, or `experience status ID`.
 
-Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `w` or `Enter` watches the live training dashboard, `g` opens token usage, `u` sends an update or answer, `t` tests a live decision, `p` pauses or resumes, `r` refreshes, `/` opens commands, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
+Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `w` or `Enter` watches the live learning dashboard, `g` opens token usage, `u` sends an update or answer, `t` tries a live answer, `p` pauses or resumes, `r` refreshes, `/` opens commands, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
 
 ## Signing in and out
 
@@ -115,7 +115,7 @@ A **Project** holds durable shared context (domain rules, terminology, constrain
 
 ```sh
 spine project create "Logistics" \
-  --summary "Fleet routing and inventory decisions" \
+  --summary "Fleet routing and inventory planning" \
   --context-file company-rules.md
 spine project use logistics
 
@@ -173,7 +173,7 @@ spine experience import hf DATASET EXPERIENCE_ID --split train --limit 1000
 - **Schema summary.** Uploading to an experience writes both a normalized JSONL data file (`data`) and a Markdown schema summary (`context`). Pass `--no-summary` to skip the Markdown summary.
 - **Local export.** Pass `-o FILE` without an `EXPERIENCE_ID` to write the normalized JSONL locally without signing in to Spine.
 
-## Live decisions, questions, and outcomes
+## Live answers, questions, and outcomes
 
 ```sh
 spine decide EXPERIENCE_ID --state '{"stock": 4, "day": 2}' --effort fast
@@ -181,7 +181,7 @@ spine ask EXPERIENCE_ID "Stock is at 4 on day 2. How much should I order?"
 spine outcome DECISION_ID --reward 1.5 --outcome '{"stockouts": 0}'
 ```
 
-For stateful multi-step experiences, pass `--session-id`, `--reset-session` at episode boundaries, and optional `--feedback`. See [Serving an experience](serving.md) for all request and response fields.
+For stateful multi-step experiences, pass `--session-id`, `--reset-session` when a new run starts, and optional `--feedback`. See [Serving an experience](serving.md) for all request and response fields.
 
 ## Built-in MCP server
 

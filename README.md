@@ -1,28 +1,28 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
-  <img src=".github/assets/banner-light.png" width="100%" alt="Spine cookbook guides and examples for training and serving with Spine.">
+  <img src=".github/assets/banner-light.png" width="100%" alt="Spine cookbook: guides and examples for working with Spine.">
 </picture>
 
 # Spine cookbook
 
-This repository contains guides and examples for `spine` `0.10.0` and the Training Spine API by [Mythein](https://mythein.com). Spine is built around persistent **Projects** (shared context) and always-on **Experiences** (learners that absorb updates and files, ask clarifying questions, and serve live decisions). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [mythein/spine](https://github.com/mythein/spine).
+This repository contains guides and examples for `spine` `0.10.0` and the Training Spine API by [Mythein](https://mythein.com). Spine by Mythein is an always-on training learner: an AI system that keeps learning your persistent **Projects** (shared context) and always-on **Experiences** (goals it learns from your updates and files, asking clarifying questions and answering live once it does better than your current method). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [mythein/spine](https://github.com/mythein/spine).
 
 You can read these guides as a website at **[cookbook.mythein.com](https://cookbook.mythein.com)**. The site adds search, dark mode, and a Markdown download button on every page.
 
-<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live serving decisions, and token usage.">
+<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live answers, and token usage.">
 
 ## Where things stand
 
-Background training and live serving are enabled gradually across organizations. Every account can manage API keys, inspect prepaid balances, review usage, and organize projects. The [serving guide](docs/serving.md) covers the live decision, question, and outcome commands in `spine` `0.10.0`.
+Background learning and live serving are enabled gradually across organizations. Every account can manage API keys, inspect prepaid balances, review usage, and organize projects. The [serving guide](docs/serving.md) covers the live answer, question, and outcome commands in `spine` `0.10.0`.
 
 ## Start here
 
 | Guide | What it covers |
 | --- | --- |
 | [Quickstart](docs/quickstart.md) | Install `spine`, sign in, and make your first request in about two minutes. |
-| [Command-line tool](docs/cli.md) | Every `spine` command, the full-screen TUI and live training dashboard, imports, MCP server, and exit codes. |
+| [Command-line tool](docs/cli.md) | Every `spine` command, the full-screen TUI and live learning dashboard, imports, MCP server, and exit codes. |
 | [Python SDK](docs/sdk.md) | `spine.Client`, projects, experiences, trace and dataset imports, credentials, and errors. |
-| [Serving an experience](docs/serving.md) | Turn live serving on and off, request decisions, ask plain-language questions, and report outcomes. |
+| [Serving an experience](docs/serving.md) | Turn live serving on and off, request answers, ask plain-language questions, and report outcomes. |
 
 ## Examples
 
@@ -30,7 +30,7 @@ Background training and live serving are enabled gradually across organizations.
 | --- | --- |
 | [`examples/first_connection.py`](examples/first_connection.py) | Verifies an API key and prints the account, organization, and balance. |
 | [`examples/usage_report.py`](examples/usage_report.py) | Sums the last seven days of GPU time by GPU type. |
-| [`examples/ask_an_experience.py`](examples/ask_an_experience.py) | Turns serving on if needed, requests a decision from an experience, and restores the prior serving state. |
+| [`examples/ask_an_experience.py`](examples/ask_an_experience.py) | Turns serving on if needed, asks an experience for an answer, and restores the prior serving state. |
 | [`examples/import_traces.py`](examples/import_traces.py) | Imports Langfuse traces or a Hugging Face dataset split into an experience (or exports locally) and follows status. |
 
 Run an example after completing the quickstart:

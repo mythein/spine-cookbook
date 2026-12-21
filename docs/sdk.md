@@ -38,7 +38,7 @@ Use `client.projects` to create, list, inspect, and update persistent projects. 
 ```python
 project = client.projects.create(
     "Logistics",
-    summary="Fleet routing and inventory decisions",
+    summary="Fleet routing and inventory planning",
     context="All deliveries share a 18:00 UTC dispatch cutoff.",
 )
 
@@ -140,12 +140,12 @@ Notice the argument order for Hugging Face: `client.import_huggingface(experienc
 
 Provider credentials (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGSMITH_API_KEY`, `LANGSMITH_ENDPOINT`, `HF_TOKEN`) stay on your machine and are never sent to Spine. Trace imports omit raw prompt and output text by default (`include_io=False`), keeping structural summaries, spans, latency and cost metrics, and scores.
 
-## Decisions, questions, and outcomes
+## Live answers, questions, and outcomes
 
 ```python
 exp.serve()
-decision = exp.decide({"stock": 4, "day": 2}, effort="fast", session_id="store-1")
-client.report_outcome(decision["decision_id"], reward=1.5)
+answer = exp.decide({"stock": 4, "day": 2}, effort="fast", session_id="store-1")
+client.report_outcome(answer["decision_id"], reward=1.5)
 reply = exp.ask("Stock is at 4 on day 2. How much should I order?")
 exp.stop_serving()
 ```

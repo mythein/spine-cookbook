@@ -38,7 +38,7 @@ The command prints a link that creates a key named after your machine, then prom
 Logged in as you@example.com (Your organization). Stored API key 'laptop' as the default credential.
 ```
 
-You can also run `spine` with no arguments to open the [full-screen interface](cli.md#the-full-screen-interface). It opens the Projects and Experiences workspace with an overview bar, live Braille training dashboard, and a `/` command menu.
+You can also run `spine` with no arguments to open the [full-screen interface](cli.md#the-full-screen-interface). It opens the Projects and Experiences workspace with an overview bar, live Braille learning dashboard, and a `/` command menu.
 
 ## 4. Make a first request
 
@@ -62,7 +62,7 @@ spine auth whoami
 If your email address appears, the connection works. Create a project and set it as the default for your current folder:
 
 ```sh
-spine project create "Logistics" --summary "Fleet routing and inventory decisions"
+spine project create "Logistics" --summary "Fleet routing and inventory planning"
 spine project use logistics
 ```
 

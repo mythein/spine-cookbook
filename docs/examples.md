@@ -22,9 +22,9 @@ Sums the last seven days of GPU time by GPU type using the same data behind `spi
 
 {{ example: examples/usage_report.py }}
 
-## Ask an experience for a decision
+## Ask an experience for an answer
 
-Turns live serving on if needed, requests a decision for a state JSON file, and restores the prior serving state. [Serving an experience](serving.md) explains every call.
+Turns live serving on if needed, asks for an answer to a state JSON file, and restores the prior serving state. [Serving an experience](serving.md) explains every call.
 
 ```sh
 python examples/ask_an_experience.py EXPERIENCE_ID state.json

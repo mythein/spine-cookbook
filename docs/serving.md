@@ -2,7 +2,7 @@
 
 When an experience produces a version that improves on your current method, Spine can serve it so your software can request structured answers or ask plain-language questions. By default, `auto_serve` is enabled so new winning versions go live automatically. You can also turn serving on and off at any time without archiving the experience.
 
-> **Where this stands.** Live serving is enabled gradually across organizations. The commands, SDK methods, and HTTP routes on this page are part of `spine` `0.10.0`.
+> **Where this stands.** Live serving is enabled gradually across organizations. The commands, SDK methods, and HTTP routes on this page are part of the current `spine` release.
 
 ## The short version
 
@@ -21,7 +21,7 @@ spine experience stop-serving EXPERIENCE_ID         # turn live serving off
 spine experience status EXPERIENCE_ID
 ```
 
-The output shows the current `stage`, plain-language `summary`, `improvement` verdict, serving status, budget usage, clarifying questions (if any), and two JSON schemas under `interface`:
+The output shows the current `stage`, plain-language `summary`, `improvement` verdict, serving status, clarifying questions (if any), and two JSON schemas under `interface`:
 
 - **Input schema (`input_schema`).** The state JSON object you send to `decide`.
 - **Output schema (`output_schema`).** The action object returned by `decide`.
@@ -206,4 +206,4 @@ Stopping serving halts live traffic while keeping the experience and its learned
 
 ## What you can and cannot see
 
-The API exposes plain-language stage summaries, improvement verdicts, input and output JSON schemas, serving status, answer counts, update journals, uploaded file metadata, and GPU-hour budget usage. Internal details of how experiences learn and run are not exposed in API responses.
+The API exposes plain-language stage summaries, improvement verdicts, input and output JSON schemas, serving status, answer counts, update journals, uploaded file metadata, and whether the budget cap is reached. Internal details of how experiences learn and run are not exposed in API responses.

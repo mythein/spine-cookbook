@@ -4,7 +4,7 @@
 pip install "git+https://github.com/mythein/spine.git#subdirectory=sdk"
 ```
 
-The package name is `mythein-spine` (`0.10.0`), and you import it as `spine`. It requires Python 3.9 or newer, installs zero third-party dependencies, and is not published on PyPI yet.
+The package name is `mythein-spine`, and you import it as `spine`. It requires Python 3.9 or newer, installs zero third-party dependencies, and is not published on PyPI yet.
 
 ## Create a client
 
@@ -94,10 +94,10 @@ settled = exp.wait_ready(
 - `progress_percent`: integer `0..100` or `None`.
 - `summary`: plain-language status string.
 - `improvement`: `Improvement(verdict, headline, confidence)` or `None`.
-- `serving`: `ExperienceServing(live, status, supports_sessions, supports_feedback, supports_chat, decisions_count, live_since)` where `status` is `off`, `starting`, `live`, or `stopping`.
+- `serving`: `ExperienceServing(live, status, supports_sessions, supports_feedback, supports_chat, decisions_count, live_since, model_code_name)` where `status` is `off`, `starting`, `live`, or `stopping`.
 - `interface`: `ExperienceInterface(input_schema, output_schema)` or `None`.
 - `questions`: tuple of `ClarifyingQuestion(id, question)` when `stage == "needs_input"`.
-- `budget`: `ExperienceBudget(used_gpu_hours, cap_gpu_hours, cap_reached)`.
+- `budget`: `ExperienceBudget(cap_reached)`.
 - `recent_activity`: tuple of `ActivityItem(at, actor, kind, text)`.
 
 `wait_ready()` returns when the experience settles into `ready` (and finishes starting if `wait_for_live=True` and `auto_serve=True`), `needs_input`, `paused`, `archived`, or `error`.

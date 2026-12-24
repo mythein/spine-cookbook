@@ -1,12 +1,12 @@
 # Spine cookbook
 
-This cookbook provides guides and examples for `spine` `0.13.0` and the Training Spine API by [Mythein](https://mythein.com). Spine by Mythein is an always-on training learner: an AI system that keeps learning your persistent **Projects** and always-on **Experiences** from what you share, takes plain-language updates, and answers live once it does better than your current method. You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK. All of them live in [mythein/spine](https://github.com/mythein/spine).
+This cookbook provides guides and examples for `spine` `0.13.4` and the Training Spine API by [Mythein](https://mythein.com). Spine by Mythein is an always-on training learner: an AI system that keeps learning your persistent **Projects** and always-on **Experiences** from what you share, takes plain-language updates, and answers live once it does better than your current method. You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK. All of them live in [mythein/spine](https://github.com/mythein/spine).
 
 ![Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, live sub-millisecond answers, and token usage.](assets/interface/spine-showcase.gif)
 
 !!! note "Where things stand"
 
-    Background learning and live serving are enabled gradually across organizations. Every account can manage API keys, inspect prepaid balances, review usage, and organize projects. The [serving guide](serving.md) documents the commands already in `spine` `0.10.0`.
+    Background learning and live serving are enabled gradually across organizations. Every account can manage API keys, inspect prepaid balances, review usage, and organize projects. The [serving guide](serving.md) documents the commands for live answers.
 
 ## Start here
 

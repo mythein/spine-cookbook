@@ -1,6 +1,6 @@
 # Quickstart
 
-Install `spine` `0.10.0`, sign in, and run your first request against the Spine API.
+Install `spine`, sign in, and run your first request against the Spine API.
 
 ## 1. Make an account and an API key
 
@@ -22,7 +22,7 @@ The script installs `spine` in `~/.local/bin`. If that directory is not on your 
 spine version
 ```
 
-Other installation methods, including pinning `SPINE_VERSION=0.10.0` or building from source, are listed in the [spine README](https://github.com/mythein/spine#install).
+Other installation methods, including pinning `SPINE_VERSION=0.13.4` or building from source, are listed in the [spine README](https://github.com/mythein/spine#install).
 
 ## 3. Sign the tool in
 
@@ -32,7 +32,9 @@ Run the login command:
 spine auth login
 ```
 
-The command prints a link that creates a key named after your machine, then prompts for the key. Paste the key while input stays hidden. `spine` verifies the key with the server and saves it in `~/.spine/credentials.json` with owner-only permissions.
+The first time, `spine` asks you to accept the [Terms of Use](https://mythein.com/terms) and [Privacy Policy](https://mythein.com/privacy). Answer `y` to continue. It asks once on each machine.
+
+It then prints a link that creates a key named after your machine and prompts for the key. Paste the key while input stays hidden. `spine` verifies the key with the server and saves it in `~/.spine/credentials.json` with owner-only permissions.
 
 ```text
 Logged in as you@example.com (Your organization). Stored API key 'laptop' as the default credential.
@@ -56,6 +58,8 @@ spine auth whoami
 │ User ID         ┆ 00000000-0000-0000-0000-000000000000 │
 │ Organization    ┆ Your organization                    │
 │ Organization ID ┆ 00000000-0000-0000-0000-000000000000 │
+│ Type            ┆ personal                             │
+│ Role            ┆ owner                                │
 └─────────────────┴──────────────────────────────────────┘
 ```
 
@@ -102,8 +106,11 @@ On a server or in CI, pass the API key in an environment variable instead of run
 
 ```sh
 export SPINE_API_KEY=mth_...
+export SPINE_ACCEPT_TERMS=2026-12-19
 spine auth status
 ```
+
+`SPINE_ACCEPT_TERMS` accepts the [Terms of Use](https://mythein.com/terms) and [Privacy Policy](https://mythein.com/privacy) where nobody can answer the prompt. Its value is the version you accept. Without it the command-line tool stops with "Terms not accepted".
 
 ## Next
 

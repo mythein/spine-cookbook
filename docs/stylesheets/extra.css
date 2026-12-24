@@ -65,6 +65,11 @@
   --md-primary-bg-color--light: var(--mth-ink-soft);
 }
 
+/* Material paints its black header, its tabs and its links in tones of its own; these are ours. */
+[data-md-color-scheme="slate"][data-md-color-primary="black"] { --md-typeset-a-color: var(--mth-accent); }
+[data-md-color-primary="black"] .md-header { background-color: color-mix(in srgb, var(--mth-ground) 88%, transparent); }
+[data-md-color-primary="black"] .md-tabs { background-color: var(--mth-ground); }
+
 .md-header {
   background-color: color-mix(in srgb, var(--mth-ground) 88%, transparent);
   -webkit-backdrop-filter: blur(10px);

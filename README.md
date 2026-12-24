@@ -1,8 +1,8 @@
-<img src=".github/assets/banner.webp" width="100%" alt="Mythein: an API for building superhuman learners. The Mythein mark rises like a sun over terraces of patterned paper, in maroon, red and orange.">
+<img src=".github/assets/banner.webp" width="100%" alt="Mythein: an API for building superhuman learners. Three rays of a rising sun, the Mythein mark, in maroon on yellow.">
 
 # Spine cookbook
 
-This repository contains guides and examples for `spine` `0.13.4` and the Training Spine API by [Mythein](https://mythein.com). Spine by Mythein is an always-on training learner: an AI system that keeps learning your persistent **Projects** (shared context) and always-on **Experiences** (goals it learns from your updates and files, asking clarifying questions and answering live once it does better than your current method). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [mythein/spine](https://github.com/mythein/spine).
+This repository contains guides and examples for `spine` `0.13.5` and the Training Spine API by [Mythein](https://mythein.com). Spine by Mythein is an always-on training learner: an AI system that keeps learning your persistent **Projects** (shared context) and always-on **Experiences** (goals it learns from your updates and files, asking clarifying questions and answering live once it does better than your current method). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [mythein/spine](https://github.com/mythein/spine).
 
 You can read these guides as a website at **[cookbook.mythein.com](https://cookbook.mythein.com)**. The site adds search, dark mode, and a Markdown download button on every page.
 

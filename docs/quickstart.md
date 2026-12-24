@@ -22,7 +22,7 @@ The script installs `spine` in `~/.local/bin`. If that directory is not on your 
 spine version
 ```
 
-Other installation methods, including pinning `SPINE_VERSION=0.13.4` or building from source, are listed in the [spine README](https://github.com/mythein/spine#install).
+Other installation methods, including pinning `SPINE_VERSION=0.13.5` or building from source, are listed in the [spine README](https://github.com/mythein/spine#install).
 
 ## 3. Sign the tool in
 

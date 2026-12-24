@@ -1,26 +1,26 @@
-/* Mythein's colours and type on Material for MkDocs. Light is the paper of mythein.com with
- * ink on it; dark is its night ground. The one accent is the lab's cobalt. */
+/* Mythein's colours and type on Material for MkDocs. Light is the cream of mythein.com with
+ * maroon on it; dark is the same pair reversed. The accent is ember on cream, sun yellow on maroon. */
 
 [data-md-color-scheme="default"] {
-  --mth-ground: #faf9f5;
-  --mth-raised: #f4f3ec;
-  --mth-ink: #141413;
-  --mth-ink-soft: #686762;
-  --mth-rule: rgba(20, 20, 19, 0.14);
-  --mth-cobalt: #1d4ed8;
-  --mth-cobalt-wash: rgba(29, 78, 216, 0.1);
+  --mth-ground: #fffaf0;
+  --mth-raised: #fff1d6;
+  --mth-ink: #4a0f16;
+  --mth-ink-soft: #7d4844;
+  --mth-rule: rgba(74, 15, 22, 0.14);
+  --mth-accent: #a83a0c;
+  --mth-accent-wash: rgba(255, 192, 46, 0.24);
 
   --md-default-bg-color: var(--mth-ground);
   --md-default-fg-color: var(--mth-ink);
   --md-default-fg-color--light: var(--mth-ink-soft);
-  --md-default-fg-color--lighter: rgba(20, 20, 19, 0.34);
-  --md-default-fg-color--lightest: rgba(20, 20, 19, 0.1);
+  --md-default-fg-color--lighter: rgba(74, 15, 22, 0.34);
+  --md-default-fg-color--lightest: rgba(74, 15, 22, 0.1);
   --md-code-bg-color: var(--mth-raised);
   --md-code-fg-color: var(--mth-ink);
   --md-typeset-color: var(--mth-ink);
-  --md-typeset-a-color: var(--mth-cobalt);
-  --md-accent-fg-color: var(--mth-cobalt);
-  --md-accent-fg-color--transparent: var(--mth-cobalt-wash);
+  --md-typeset-a-color: var(--mth-accent);
+  --md-accent-fg-color: var(--mth-accent);
+  --md-accent-fg-color--transparent: var(--mth-accent-wash);
   --md-footer-bg-color: var(--mth-ground);
   --md-footer-bg-color--dark: var(--mth-ground);
   --md-footer-fg-color: var(--mth-ink);
@@ -29,25 +29,25 @@
 }
 
 [data-md-color-scheme="slate"] {
-  --mth-ground: #1f1e1d;
-  --mth-raised: #2a2a28;
-  --mth-ink: #faf9f5;
-  --mth-ink-soft: #c2c0b6;
-  --mth-rule: #3d3d3a;
-  --mth-cobalt: #5c8dfe;
-  --mth-cobalt-wash: rgba(92, 141, 254, 0.14);
+  --mth-ground: #2a080d;
+  --mth-raised: #431319;
+  --mth-ink: #fff4de;
+  --mth-ink-soft: #d9b896;
+  --mth-rule: #592127;
+  --mth-accent: #ffc02e;
+  --mth-accent-wash: rgba(255, 192, 46, 0.14);
 
   --md-default-bg-color: var(--mth-ground);
   --md-default-fg-color: var(--mth-ink);
   --md-default-fg-color--light: var(--mth-ink-soft);
-  --md-default-fg-color--lighter: rgba(250, 249, 245, 0.36);
-  --md-default-fg-color--lightest: rgba(250, 249, 245, 0.12);
+  --md-default-fg-color--lighter: rgba(255, 244, 222, 0.36);
+  --md-default-fg-color--lightest: rgba(255, 244, 222, 0.12);
   --md-code-bg-color: var(--mth-raised);
   --md-code-fg-color: var(--mth-ink);
   --md-typeset-color: var(--mth-ink);
-  --md-typeset-a-color: var(--mth-cobalt);
-  --md-accent-fg-color: var(--mth-cobalt);
-  --md-accent-fg-color--transparent: var(--mth-cobalt-wash);
+  --md-typeset-a-color: var(--mth-accent);
+  --md-accent-fg-color: var(--mth-accent);
+  --md-accent-fg-color--transparent: var(--mth-accent-wash);
   --md-footer-bg-color: var(--mth-ground);
   --md-footer-bg-color--dark: var(--mth-ground);
   --md-footer-fg-color: var(--mth-ink);
@@ -129,7 +129,7 @@
 .md-typeset h2 { font-weight: 640; letter-spacing: -0.01em; margin-top: 2em; }
 .md-typeset h3 { font-weight: 640; }
 .md-typeset a { text-decoration: none; font-weight: 540; }
-.md-typeset a:hover, .md-typeset a:focus { color: var(--mth-cobalt); text-decoration: underline; text-underline-offset: 0.18em; }
+.md-typeset a:hover, .md-typeset a:focus { color: var(--mth-accent); text-decoration: underline; text-underline-offset: 0.18em; }
 .md-typeset .headerlink { color: var(--md-default-fg-color--lighter); }
 .md-typeset strong { font-weight: 640; }
 .md-typeset hr { border-bottom-color: var(--mth-rule); }
@@ -146,13 +146,13 @@
 }
 .md-typeset .highlight .filename + pre > code { border-radius: 0 0 9px 9px; }
 [data-md-color-scheme="default"] {
-  --md-code-hl-keyword-color: #1d4ed8;
-  --md-code-hl-function-color: #7a3e9d;
-  --md-code-hl-string-color: #2f6f44;
-  --md-code-hl-number-color: #a6541c;
-  --md-code-hl-comment-color: #8a8982;
-  --md-code-hl-constant-color: #7a3e9d;
-  --md-code-hl-special-color: #a6541c;
+  --md-code-hl-keyword-color: #a83a0c;
+  --md-code-hl-function-color: #8a2f52;
+  --md-code-hl-string-color: #4d6b1f;
+  --md-code-hl-number-color: #9a5a00;
+  --md-code-hl-comment-color: #9a7264;
+  --md-code-hl-constant-color: #8a2f52;
+  --md-code-hl-special-color: #9a5a00;
   --md-code-hl-name-color: var(--mth-ink);
   --md-code-hl-operator-color: var(--mth-ink-soft);
   --md-code-hl-punctuation-color: var(--mth-ink-soft);
@@ -160,13 +160,13 @@
   --md-code-hl-generic-color: var(--mth-ink);
 }
 [data-md-color-scheme="slate"] {
-  --md-code-hl-keyword-color: #8fb0ff;
-  --md-code-hl-function-color: #d2a8ff;
-  --md-code-hl-string-color: #9fd4a8;
-  --md-code-hl-number-color: #f0b27a;
-  --md-code-hl-comment-color: #8f8d85;
-  --md-code-hl-constant-color: #d2a8ff;
-  --md-code-hl-special-color: #f0b27a;
+  --md-code-hl-keyword-color: #ffc02e;
+  --md-code-hl-function-color: #ffb08a;
+  --md-code-hl-string-color: #c3d68a;
+  --md-code-hl-number-color: #ff9f5a;
+  --md-code-hl-comment-color: #b08a7a;
+  --md-code-hl-constant-color: #ffb08a;
+  --md-code-hl-special-color: #ff9f5a;
   --md-code-hl-name-color: var(--mth-ink);
   --md-code-hl-operator-color: var(--mth-ink-soft);
   --md-code-hl-punctuation-color: var(--mth-ink-soft);
@@ -194,24 +194,24 @@
 
 /* Notes and quotes. */
 .md-typeset .admonition, .md-typeset details {
-  border: 1px solid var(--mth-rule); border-left: 3px solid var(--mth-cobalt); border-radius: 9px;
+  border: 1px solid var(--mth-rule); border-left: 3px solid var(--mth-accent); border-radius: 9px;
   box-shadow: none; font-size: 0.74rem; background: transparent;
 }
 .md-typeset .admonition[class], .md-typeset details[class] {
-  border-color: var(--mth-rule) !important; border-left-color: var(--mth-cobalt) !important;
+  border-color: var(--mth-rule) !important; border-left-color: var(--mth-accent) !important;
 }
 .md-typeset .admonition:focus-within, .md-typeset details:focus-within { box-shadow: none; }
 .md-typeset .admonition-title, .md-typeset summary { background: transparent !important; font-weight: 640; }
-.md-typeset .admonition-title::before, .md-typeset summary::before { background-color: var(--mth-cobalt) !important; }
+.md-typeset .admonition-title::before, .md-typeset summary::before { background-color: var(--mth-accent) !important; }
 [dir="ltr"] .md-typeset blockquote, [dir="rtl"] .md-typeset blockquote {
-  border-left: 3px solid var(--mth-cobalt); color: var(--mth-ink); padding: 0.1rem 0.9rem;
+  border-left: 3px solid var(--mth-accent); color: var(--mth-ink); padding: 0.1rem 0.9rem;
 }
 
 /* The side lists. */
 .md-nav { font-size: 0.7rem; }
 .md-nav__title { color: var(--mth-ink); font-weight: 640; }
 .md-nav__link { color: var(--mth-ink-soft); }
-.md-nav__item .md-nav__link--active, .md-nav__link--active code { color: var(--mth-cobalt); font-weight: 600; }
+.md-nav__item .md-nav__link--active, .md-nav__link--active code { color: var(--mth-accent); font-weight: 600; }
 .md-nav__link:hover, .md-nav__link:focus { color: var(--mth-ink); }
 .md-nav--secondary .md-nav__title { font-size: 0.66rem; }
 @media screen and (min-width: 76.25em) {
@@ -239,4 +239,4 @@
 .md-copyright { color: var(--mth-ink-soft); }
 .md-top { background: var(--mth-ground); border: 1px solid var(--mth-rule); color: var(--mth-ink-soft); box-shadow: none; }
 
-:focus-visible { outline-color: var(--mth-cobalt); }
+:focus-visible { outline-color: var(--mth-accent); }

@@ -1,9 +1,8 @@
 """Import traces or a Hugging Face split into an experience, or export locally.
 
-Requires `spine` 0.10.0 or later. Pass an experience ID (with a stored key from
-`spine auth login` or `SPINE_API_KEY`) to upload straight to that experience and
-follow active progress, or omit it to inspect a local JSONL export without
-signing in.
+Pass an experience ID (with a stored key from `spine auth login` or
+`SPINE_API_KEY`) to upload straight to that experience and follow active
+progress, or omit it to inspect a local JSONL export without signing in.
 """
 
 import os

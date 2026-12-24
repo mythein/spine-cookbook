@@ -51,26 +51,28 @@ spine [-f table|json] <command>
 
 ## The full-screen interface
 
-Running `spine` with no arguments in a terminal opens the full-screen interface (`spine` `0.10.0`).
+Running `spine` with no arguments in a terminal opens the full-screen interface.
 
 ![Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live answers, and token usage.](assets/interface/spine.gif)
 
-- **Signing in.** When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
-- **Workspace overview.** The overview card pairs the half-block terminal companion with total projects, total experiences, which experiences are currently live with last-updated timestamps, Today/7d token usage, and the latest activity.
-- **Projects, Experiences, and live learning dashboard.** Browse projects and experiences side by side, inspect inline telemetry and learned takeaways, press `w` or `Enter` to open the live learning dashboard (smooth interpolated score curve with shaded fill, 4-level gridlines, baseline reference tag, best-checkpoint marker, Actors, Rollouts, Simulations, `ep/s`, checkpoints, events, and learned takeaways), press `g` (or `/usage`) to inspect day-by-day token and serving usage, and try live answers.
+- **Signing in.** The first time, `spine` shows the Terms of Use and Privacy Policy and continues once you accept them. When no key is stored, `spine` opens on a sign-in screen. *Sign in with Mythein* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
+- **Workspace overview.** A grid of figures shows your projects and experiences, how many are live, learning, or waiting for your input, and the tokens used today and over the last 7 days. The latest activity is below it.
+- **Projects, Experiences, and live learning dashboard.** Browse projects and experiences side by side, inspect inline progress and learned takeaways, press `w` or `Enter` to open the live learning dashboard (the learning curve next to your current method with the best version marked, streams, trials, answers, `trials/s`, saved versions, events, and learned takeaways), press `g` (or `/usage`) to inspect day-by-day token and serving usage, and try live answers.
 - **Commands.** Type `/` to open the command palette (`/workspace`, `/usage [--days N]`, `/projects`, `/experiences`, `/watch <id>`, `/import-langfuse`, `/import-langsmith`, `/import-hf`, `/org`, `/members`, `/switch [org]`, `/balance`, `/prices`, `/whoami`, `/update`, `/help`, `/quit`). Use Up and Down to choose, Tab to complete, and Enter to run. Any line without a leading slash runs directly as a `spine` command, such as `project list`, `usage --days 7`, or `experience status ID`.
 
 Workspace keys: `Tab` switches panes, `↑/↓` selects an item, `w` or `Enter` watches the live learning dashboard, `g` opens token usage, `u` sends an update or answer, `t` tries a live answer, `p` pauses or resumes, `r` refreshes, `/` opens commands, and `Ctrl+Q` quits. When piped or called inside a non-interactive script, running `spine` with no command exits with usage code `2`.
 
 ## Signing in and out
 
-`spine auth login` prints a link to the console page that creates a key named after your machine, then reads the key. Input is hidden in an interactive terminal and read as one line from standard input in scripts:
+`spine auth login` prints a link to the console page that creates a key named after your machine, then reads the key. Input is hidden in an interactive terminal and read as one line from standard input in scripts.
+
+The first command also asks you to accept the [Terms of Use](https://mythein.com/terms) and [Privacy Policy](https://mythein.com/privacy), once on each machine. A script cannot answer that prompt, so pass `--accept-terms` or set `SPINE_ACCEPT_TERMS`:
 
 ```sh
-printf '%s\n' "$MY_KEY" | spine auth login
+printf '%s\n' "$MY_KEY" | spine auth login --accept-terms
 ```
 
-`spine` checks the key with the server before saving it. If a key is already stored, `spine auth login` refuses to overwrite it unless you pass `--add` (to keep multiple organization keys side by side) or run `spine auth logout` first.
+`spine` checks the key with the server before saving it. If a working key is already stored, `spine auth login` refuses to overwrite it unless you pass `--add` (to keep multiple organization keys side by side) or run `spine auth logout` first. A stored key that the server no longer accepts is replaced by the new one.
 
 Use `spine auth list` to see all stored credentials and `spine auth switch <selector>` (matching a key ID, key name, organization ID, or organization name) to change the active default workspace:
 
@@ -185,7 +187,7 @@ For stateful multi-step experiences, pass `--session-id`, `--reset-session` when
 
 ## Built-in MCP server
 
-`spine mcp` exposes 12 core `Project -> Experience` tools over stdio so Claude Desktop, Claude Code, Codex, and Antigravity can work directly with Spine:
+`spine mcp` exposes 12 core `Project -> Experience` tools over stdio so Claude Desktop, Claude Code, Codex, and Antigravity can work directly with Spine. Sign in once with `spine auth login`, then register it:
 
 ```json
 {
@@ -245,6 +247,7 @@ Command results go to standard output. Interactive prompts, progress bars, and e
 | `SPINE_BASE_URL` | `https://api.mythein.com` | Base URL of the API |
 | `SPINE_CONSOLE_URL` | `https://mythein.com` | Base URL of the console used in printed links |
 | `SPINE_CREDENTIALS_FILE` | `~/.spine/credentials.json` | Path to the stored credentials file |
+| `SPINE_ACCEPT_TERMS` | unset | Set to `2026-12-19`, the current version, to accept the Terms of Use and Privacy Policy where nobody can answer the prompt |
 | `SPINE_NO_AUTO_UPDATE` | unset | Set to `1` to disable automatic background update checks and installs |
 | `NO_COLOR` | unset | Render monochrome output in the CLI and TUI |
 | `LANGFUSE_PUBLIC_KEY` | none | Langfuse public key for `spine experience import langfuse` |

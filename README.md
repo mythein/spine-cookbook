@@ -2,7 +2,7 @@
 
 # Spine cookbook
 
-This repository contains guides and examples for `spine` `0.13.5` and the Training Spine API by [Cerebellar Superintelligence](https://cerebellar.si). Spine by Cerebellar is an always-on training learner: an AI system that keeps learning your persistent **Projects** (shared context) and always-on **Experiences** (goals it learns from your updates and files, asking clarifying questions and answering live once it does better than your current method). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine).
+This repository contains guides and examples for `spine` `0.14.0` and the Training Spine API by [Cerebellar Superintelligence](https://cerebellar.si). Spine by Cerebellar is an always-on training learner: an AI system that keeps learning your persistent **Projects** (shared context) and always-on **Experiences** (goals it learns from your updates and files, asking clarifying questions and answering live once it does better than your current method). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine).
 
 You can read these guides as a website at **[cookbook.cerebellar.si](https://cookbook.cerebellar.si)**. The site adds search, dark mode, and a Markdown download button on every page.
 

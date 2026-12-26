@@ -1,20 +1,20 @@
-/* Cerebellar's colours and type on Material for MkDocs. Light is the cream of cerebellar.si with
- * maroon on it; dark is the same pair reversed. The accent is ember on cream, sun yellow on maroon. */
+/* Cerebellar's colours and type on Material for MkDocs: black, white, grey and light blue, as on
+ * cerebellar.si. Links are a deeper blue on white, where the light blue would be too pale to read. */
 
 [data-md-color-scheme="default"] {
-  --mth-ground: #fffaf0;
-  --mth-raised: #fff1d6;
-  --mth-ink: #4a0f16;
-  --mth-ink-soft: #7d4844;
-  --mth-rule: rgba(74, 15, 22, 0.14);
-  --mth-accent: #a83a0c;
-  --mth-accent-wash: rgba(255, 192, 46, 0.24);
+  --mth-ground: #ffffff;
+  --mth-raised: #f1f4f7;
+  --mth-ink: #0d0f11;
+  --mth-ink-soft: #596068;
+  --mth-rule: rgba(13, 15, 17, 0.13);
+  --mth-accent: #1c69aa;
+  --mth-accent-wash: rgba(155, 203, 255, 0.3);
 
   --md-default-bg-color: var(--mth-ground);
   --md-default-fg-color: var(--mth-ink);
   --md-default-fg-color--light: var(--mth-ink-soft);
-  --md-default-fg-color--lighter: rgba(74, 15, 22, 0.34);
-  --md-default-fg-color--lightest: rgba(74, 15, 22, 0.1);
+  --md-default-fg-color--lighter: rgba(13, 15, 17, 0.34);
+  --md-default-fg-color--lightest: rgba(13, 15, 17, 0.1);
   --md-code-bg-color: var(--mth-raised);
   --md-code-fg-color: var(--mth-ink);
   --md-typeset-color: var(--mth-ink);
@@ -29,19 +29,19 @@
 }
 
 [data-md-color-scheme="slate"] {
-  --mth-ground: #2a080d;
-  --mth-raised: #431319;
-  --mth-ink: #fff4de;
-  --mth-ink-soft: #d9b896;
-  --mth-rule: #592127;
-  --mth-accent: #ffc02e;
-  --mth-accent-wash: rgba(255, 192, 46, 0.14);
+  --mth-ground: #171a1d;
+  --mth-raised: #22272b;
+  --mth-ink: #ffffff;
+  --mth-ink-soft: #c0c6cc;
+  --mth-rule: #333a40;
+  --mth-accent: #9bcbff;
+  --mth-accent-wash: rgba(155, 203, 255, 0.14);
 
   --md-default-bg-color: var(--mth-ground);
   --md-default-fg-color: var(--mth-ink);
   --md-default-fg-color--light: var(--mth-ink-soft);
-  --md-default-fg-color--lighter: rgba(255, 244, 222, 0.36);
-  --md-default-fg-color--lightest: rgba(255, 244, 222, 0.12);
+  --md-default-fg-color--lighter: rgba(255, 255, 255, 0.36);
+  --md-default-fg-color--lightest: rgba(255, 255, 255, 0.12);
   --md-code-bg-color: var(--mth-raised);
   --md-code-fg-color: var(--mth-ink);
   --md-typeset-color: var(--mth-ink);
@@ -151,13 +151,13 @@
 }
 .md-typeset .highlight .filename + pre > code { border-radius: 0 0 9px 9px; }
 [data-md-color-scheme="default"] {
-  --md-code-hl-keyword-color: #a83a0c;
-  --md-code-hl-function-color: #8a2f52;
-  --md-code-hl-string-color: #4d6b1f;
-  --md-code-hl-number-color: #9a5a00;
-  --md-code-hl-comment-color: #9a7264;
-  --md-code-hl-constant-color: #8a2f52;
-  --md-code-hl-special-color: #9a5a00;
+  --md-code-hl-keyword-color: #1c69aa;
+  --md-code-hl-function-color: #0d4a80;
+  --md-code-hl-string-color: #2f6f52;
+  --md-code-hl-number-color: #52606d;
+  --md-code-hl-comment-color: #6b737b;
+  --md-code-hl-constant-color: #0d4a80;
+  --md-code-hl-special-color: #52606d;
   --md-code-hl-name-color: var(--mth-ink);
   --md-code-hl-operator-color: var(--mth-ink-soft);
   --md-code-hl-punctuation-color: var(--mth-ink-soft);
@@ -165,13 +165,13 @@
   --md-code-hl-generic-color: var(--mth-ink);
 }
 [data-md-color-scheme="slate"] {
-  --md-code-hl-keyword-color: #ffc02e;
-  --md-code-hl-function-color: #ffb08a;
-  --md-code-hl-string-color: #c3d68a;
-  --md-code-hl-number-color: #ff9f5a;
-  --md-code-hl-comment-color: #b08a7a;
-  --md-code-hl-constant-color: #ffb08a;
-  --md-code-hl-special-color: #ff9f5a;
+  --md-code-hl-keyword-color: #9bcbff;
+  --md-code-hl-function-color: #c9e2ff;
+  --md-code-hl-string-color: #9fd8bd;
+  --md-code-hl-number-color: #b9c3cd;
+  --md-code-hl-comment-color: #8f979f;
+  --md-code-hl-constant-color: #c9e2ff;
+  --md-code-hl-special-color: #b9c3cd;
   --md-code-hl-name-color: var(--mth-ink);
   --md-code-hl-operator-color: var(--mth-ink-soft);
   --md-code-hl-punctuation-color: var(--mth-ink-soft);

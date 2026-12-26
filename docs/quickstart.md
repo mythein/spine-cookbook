@@ -22,7 +22,7 @@ The script installs `spine` in `~/.local/bin`. If that directory is not on your 
 spine version
 ```
 
-Other installation methods, including pinning `SPINE_VERSION=0.14.0` or building from source, are listed in the [spine README](https://github.com/cerebellar-ai/spine#install).
+Other installation methods, including pinning `SPINE_VERSION=0.14.1` or building from source, are listed in the [spine README](https://github.com/cerebellar-ai/spine#install).
 
 ## 3. Sign the tool in
 

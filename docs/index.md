@@ -1,6 +1,6 @@
 # Spine cookbook
 
-This cookbook provides guides and examples for `spine` `0.13.5` and the Training Spine API by [Mythein](https://mythein.com). Spine by Mythein is an always-on training learner: an AI system that keeps learning your persistent **Projects** and always-on **Experiences** from what you share, takes plain-language updates, and answers live once it does better than your current method. You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK. All of them live in [mythein/spine](https://github.com/mythein/spine).
+This cookbook provides guides and examples for `spine` `0.14.0` and the Training Spine API by [Cerebellar Superintelligence](https://cerebellar.si). Spine by Cerebellar is an always-on training learner: an AI system that keeps learning your persistent **Projects** and always-on **Experiences** from what you share, takes plain-language updates, and answers live once it does better than your current method. You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK. All of them live in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine).
 
 ![Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, live sub-millisecond answers, and token usage.](assets/interface/spine-showcase.gif)
 
@@ -20,10 +20,10 @@ This cookbook provides guides and examples for `spine` `0.13.5` and the Training
 
 ## In one minute
 
-Install the command-line tool, sign in with an API key from the [console](https://mythein.com/platform/keys), and verify the connection:
+Install the command-line tool, sign in with an API key from the [console](https://cerebellar.si/platform/keys), and verify the connection:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/mythein/spine/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/cerebellar-ai/spine/main/install.sh | sh
 spine auth login
 spine auth whoami
 ```
@@ -44,9 +44,9 @@ The [quickstart](quickstart.md) walks through each step in detail.
 
 | | Command-line tool | Python SDK |
 | --- | --- | --- |
-| **Package** | `spine`, a single binary with no runtime dependencies | `mythein-spine`, imported in Python as `spine` |
+| **Package** | `spine`, a single binary with no runtime dependencies | `cerebellar-spine`, imported in Python as `spine` |
 | **Use it for** | Signing in, managing projects and experiences, launching the full-screen TUI, importing traces or datasets, running the `spine mcp` server, and calling `decide`, `ask`, and `outcome` | Calling the same API from your own Python programs |
-| **Install** | `curl -fsSL https://raw.githubusercontent.com/mythein/spine/main/install.sh \| sh` | `pip install "git+https://github.com/mythein/spine.git#subdirectory=sdk"` |
+| **Install** | `curl -fsSL https://raw.githubusercontent.com/cerebellar-ai/spine/main/install.sh \| sh` | `pip install "git+https://github.com/cerebellar-ai/spine.git#subdirectory=sdk"` |
 | **Guide** | [Command-line tool](cli.md) | [Python SDK](sdk.md) |
 
 Both tools read the same stored API key. Signing in once with `spine auth login` works for both.

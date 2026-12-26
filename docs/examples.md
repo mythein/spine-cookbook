@@ -1,11 +1,11 @@
 # Examples
 
-These short Python scripts use the `spine` SDK. Each script is stored in the [`examples/`](https://github.com/mythein/spine-cookbook/tree/main/examples) directory of this repository and rendered directly from source below.
+These short Python scripts use the `spine` SDK. Each script is stored in the [`examples/`](https://github.com/cerebellar-ai/spine-cookbook/tree/main/examples) directory of this repository and rendered directly from source below.
 
 Run any script after completing the [quickstart](quickstart.md) with the SDK installed and a key stored by `spine auth login`:
 
 ```sh
-git clone https://github.com/mythein/spine-cookbook.git
+git clone https://github.com/cerebellar-ai/spine-cookbook.git
 cd spine-cookbook
 python examples/first_connection.py
 ```

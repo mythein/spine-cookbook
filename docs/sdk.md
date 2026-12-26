@@ -1,10 +1,12 @@
 # The Python SDK
 
 ```sh
-pip install "git+https://github.com/mythein/spine.git#subdirectory=sdk"
+pip install "git+https://github.com/cerebellar-ai/spine.git#subdirectory=sdk"
 ```
 
-The package name is `mythein-spine`, and you import it as `spine`. It requires Python 3.9 or newer, installs zero third-party dependencies, and is not published on PyPI yet.
+The package name is `cerebellar-spine`, and you import it as `spine`. It requires Python 3.9 or newer, installs zero third-party dependencies, and is not published on PyPI yet.
+
+Up to 0.13.5 the package was called `mythein-spine`. If you have that one, remove it first with `pip uninstall mythein-spine`, and write the new name in your requirements files.
 
 ## Create a client
 
@@ -17,7 +19,7 @@ client = spine.Client()
 With no arguments, `spine.Client()` reads `SPINE_API_KEY` if set, or falls back to the default key stored by `spine auth login`. You can pass explicit values to override both:
 
 ```python
-client = spine.Client(api_key="mth_...", base_url="https://api.mythein.com", timeout=30.0)
+client = spine.Client(api_key="mth_...", base_url="https://api.cerebellar.si", timeout=30.0)
 ```
 
 Constructing a client makes no network request. It raises `spine.SpineError` if no key is available.
@@ -202,7 +204,7 @@ except spine.APIError as error:
 ```python
 spine.has_credentials()     # True when a key is available
 spine.resolve_api_key()     # returns the active key or raises spine.SpineError
-spine.resolve_base_url()    # returns "https://api.mythein.com" unless overridden
+spine.resolve_base_url()    # returns "https://api.cerebellar.si" unless overridden
 
 store = spine.CredentialStore()   # reads the file written by `spine auth login`
 store.default_key()               # returns a spine.StoredKey or None

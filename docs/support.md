@@ -2,21 +2,21 @@
 
 ## Fix a missing or incorrect guide
 
-Open an issue in [mythein/spine-cookbook](https://github.com/mythein/spine-cookbook/issues). Every page includes a "View as Markdown" button at the top so you can quote the exact lines.
+Open an issue in [cerebellar-ai/spine-cookbook](https://github.com/cerebellar-ai/spine-cookbook/issues). Every page includes a "View as Markdown" button at the top so you can quote the exact lines.
 
 ## Report a bug in the CLI or SDK
 
-Open an issue in [mythein/spine](https://github.com/mythein/spine/issues) and include:
+Open an issue in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine/issues) and include:
 
 - the output of `spine version`,
 - the command or SDK call and its output,
 - the behavior you expected.
 
-Never paste an API key into an issue or log. Keys start with `mth_`. If you expose a key by mistake, revoke it on the [API keys](https://mythein.com/platform/keys) page and create a new one.
+Never paste an API key into an issue or log. Keys start with `mth_`. If you expose a key by mistake, revoke it on the [API keys](https://cerebellar.si/platform/keys) page and create a new one.
 
 ## Account and billing questions
 
-Write to [hello@mythein.com](mailto:hello@mythein.com) for questions about your account, balance, or organization.
+Write to [hello@cerebellar.si](mailto:hello@cerebellar.si) for questions about your account, balance, or organization.
 
 ## First things to check
 

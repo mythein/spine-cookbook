@@ -1,5 +1,5 @@
 # Builds the cookbook as a site and publishes it with GitHub Pages
-# (https://cookbook.mythein.com, also reached through mythein.github.io/spine-cookbook).
+# (https://cookbook.cerebellar.si, also reached through cerebellar-ai.github.io/spine-cookbook).
 name: Docs
 
 on:

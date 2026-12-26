@@ -1,8 +1,8 @@
 # Spine cookbook
 
-This cookbook provides guides and examples for `spine` `0.14.0` and the Training Spine API by [Cerebellar Superintelligence](https://cerebellar.si). Spine by Cerebellar is an always-on training learner: an AI system that keeps learning your persistent **Projects** and always-on **Experiences** from what you share, takes plain-language updates, and answers live once it does better than your current method. You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK. All of them live in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine).
+This cookbook provides guides and examples for `spine` `0.14.1` and the Training Spine API by [Cerebellar Superintelligence](https://cerebellar.si). Spine by Cerebellar is an always-on training learner: an AI system that keeps learning your persistent **Projects** and always-on **Experiences** from what you share, takes plain-language updates, and answers live once it does better than your current method. You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK. All of them live in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine).
 
-![Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, live sub-millisecond answers, and token usage.](assets/interface/spine-showcase.gif)
+![Spine 0.14.1 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, live sub-millisecond answers, and token usage.](assets/interface/spine-showcase.gif)
 
 !!! note "Where things stand"
 

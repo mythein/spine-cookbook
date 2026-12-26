@@ -1,12 +1,12 @@
-<img src=".github/assets/banner.webp" width="100%" alt="Cerebellar: an API for building superhuman learners. Three rays of a rising sun, the Cerebellar mark, in maroon on yellow.">
+<img src=".github/assets/banner.webp" width="100%" alt="Cerebellar: an API for building superhuman learners. Three rays of a rising sun, the Cerebellar mark, in black on light blue.">
 
 # Spine cookbook
 
-This repository contains guides and examples for `spine` `0.14.0` and the Training Spine API by [Cerebellar Superintelligence](https://cerebellar.si). Spine by Cerebellar is an always-on training learner: an AI system that keeps learning your persistent **Projects** (shared context) and always-on **Experiences** (goals it learns from your updates and files, asking clarifying questions and answering live once it does better than your current method). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine).
+This repository contains guides and examples for `spine` `0.14.1` and the Training Spine API by [Cerebellar Superintelligence](https://cerebellar.si). Spine by Cerebellar is an always-on training learner: an AI system that keeps learning your persistent **Projects** (shared context) and always-on **Experiences** (goals it learns from your updates and files, asking clarifying questions and answering live once it does better than your current method). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine).
 
 You can read these guides as a website at **[cookbook.cerebellar.si](https://cookbook.cerebellar.si)**. The site adds search, dark mode, and a Markdown download button on every page.
 
-<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live answers, and token usage.">
+<img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.14.1 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live answers, and token usage.">
 
 ## Where things stand
 

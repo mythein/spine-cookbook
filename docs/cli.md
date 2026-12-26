@@ -53,7 +53,7 @@ spine [-f table|json] <command>
 
 Running `spine` with no arguments in a terminal opens the full-screen interface.
 
-![Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live answers, and token usage.](assets/interface/spine.gif)
+![Spine 0.14.1 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live answers, and token usage.](assets/interface/spine.gif)
 
 - **Signing in.** The first time, `spine` shows the Terms of Use and Privacy Policy and continues once you accept them. When no key is stored, `spine` opens on a sign-in screen. *Sign in with Cerebellar* opens the console page that creates a key for your machine. *Paste an API key* accepts an existing key, verifies it, and stores it in the same way as `spine auth login`. Press Escape to continue signed out.
 - **Workspace overview.** A grid of figures shows your projects and experiences, how many are live, learning, or waiting for your input, and the tokens used today and over the last 7 days. The latest activity is below it.

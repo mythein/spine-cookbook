@@ -1,10 +1,10 @@
-<img src=".github/assets/banner.webp" width="100%" alt="Mythein: an API for building superhuman learners. Three rays of a rising sun, the Mythein mark, in maroon on yellow.">
+<img src=".github/assets/banner.webp" width="100%" alt="Cerebellar: an API for building superhuman learners. Three rays of a rising sun, the Cerebellar mark, in maroon on yellow.">
 
 # Spine cookbook
 
-This repository contains guides and examples for `spine` `0.13.5` and the Training Spine API by [Mythein](https://mythein.com). Spine by Mythein is an always-on training learner: an AI system that keeps learning your persistent **Projects** (shared context) and always-on **Experiences** (goals it learns from your updates and files, asking clarifying questions and answering live once it does better than your current method). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [mythein/spine](https://github.com/mythein/spine).
+This repository contains guides and examples for `spine` `0.13.5` and the Training Spine API by [Cerebellar Superintelligence](https://cerebellar.si). Spine by Cerebellar is an always-on training learner: an AI system that keeps learning your persistent **Projects** (shared context) and always-on **Experiences** (goals it learns from your updates and files, asking clarifying questions and answering live once it does better than your current method). You reach the API through the `spine` CLI, full-screen TUI, stdio MCP server, or Python SDK, all developed in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine).
 
-You can read these guides as a website at **[cookbook.mythein.com](https://cookbook.mythein.com)**. The site adds search, dark mode, and a Markdown download button on every page.
+You can read these guides as a website at **[cookbook.cerebellar.si](https://cookbook.cerebellar.si)**. The site adds search, dark mode, and a Markdown download button on every page.
 
 <img src="docs/assets/interface/spine-showcase.gif" width="100%" alt="Spine 0.13.0 terminal interface: workspace overview, live dual-tone Braille learning curve beating the current approach on Lean 4 multi-step proof planning, sub-millisecond live answers, and token usage.">
 
@@ -38,7 +38,7 @@ python examples/first_connection.py
 
 ## Building the site
 
-GitHub Actions builds `docs/` into [cookbook.mythein.com](https://cookbook.mythein.com) with Material for MkDocs on every push to `main` via `.github/workflows/docs.yml`. To preview a change locally, run:
+GitHub Actions builds `docs/` into [cookbook.cerebellar.si](https://cookbook.cerebellar.si) with Material for MkDocs on every push to `main` via `.github/workflows/docs.yml`. To preview a change locally, run:
 
 ```sh
 pip install -r requirements-docs.txt
@@ -49,4 +49,4 @@ mkdocs serve
 
 ## Getting help
 
-Open an issue in this repository if a guide is missing or wrong. Open an issue in [mythein/spine](https://github.com/mythein/spine/issues) for a bug in the command-line tool or the Python SDK. Write to hello@mythein.com for account questions.
+Open an issue in this repository if a guide is missing or wrong. Open an issue in [cerebellar-ai/spine](https://github.com/cerebellar-ai/spine/issues) for a bug in the command-line tool or the Python SDK. Write to hello@cerebellar.si for account questions.

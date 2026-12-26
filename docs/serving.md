@@ -76,7 +76,7 @@ answer["latency_ms"]      # server latency in milliseconds when reported
 Over HTTP from any language:
 
 ```sh
-curl https://api.mythein.com/v1/experiences/EXPERIENCE_ID/decide \
+curl https://api.cerebellar.si/v1/experiences/EXPERIENCE_ID/decide \
   -H "X-API-Key: $SPINE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"state": {"stock": 4, "day": 2}}'
@@ -150,7 +150,7 @@ client.report_outcome(answer["decision_id"], reward=-2, outcome={"late_deliverie
 ```
 
 ```sh
-curl https://api.mythein.com/v1/outcomes \
+curl https://api.cerebellar.si/v1/outcomes \
   -H "X-API-Key: $SPINE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"decision_id": "7d3c9a52-1f0e-4c6b-9a5e-2b8d4f1e6a90", "reward": -2}'
@@ -173,7 +173,7 @@ print(reply.get("decision"))   # the structured answer the text explains
 Over HTTP:
 
 ```sh
-curl https://api.mythein.com/v1/experiences/EXPERIENCE_ID/ask \
+curl https://api.cerebellar.si/v1/experiences/EXPERIENCE_ID/ask \
   -H "X-API-Key: $SPINE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"question": "Stock is at 4 on day 2. How much should I order?"}'

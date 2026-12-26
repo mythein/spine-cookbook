@@ -1,12 +1,12 @@
-# The cookbook as a site: https://cookbook.mythein.com (GitHub Pages, .github/workflows/docs.yml).
+# The cookbook as a site: https://cookbook.cerebellar.si (GitHub Pages, .github/workflows/docs.yml).
 # Build it here with:  pip install -r requirements-docs.txt && mkdocs serve
 site_name: Spine Cookbook
-site_url: https://cookbook.mythein.com/
-site_description: Guides and examples for the Training Spine API by Mythein, the spine command-line tool and the Python SDK.
-site_author: Mythein Labs
-copyright: "&copy; 2026 Mythein Labs"
-repo_url: https://github.com/mythein/spine-cookbook
-repo_name: mythein/spine-cookbook
+site_url: https://cookbook.cerebellar.si/
+site_description: Guides and examples for the Training Spine API by Cerebellar Superintelligence, the spine command-line tool and the Python SDK.
+site_author: Cerebellar Superintelligence
+copyright: "&copy; 2026 Cerebellar Superintelligence"
+repo_url: https://github.com/cerebellar-ai/spine-cookbook
+repo_name: cerebellar-ai/spine-cookbook
 edit_uri: ""
 docs_dir: docs
 
@@ -89,9 +89,9 @@ extra_javascript:
 extra:
   generator: false
   links:
-    console: https://mythein.com/platform
-    spine: https://github.com/mythein/spine
-    cookbook: https://github.com/mythein/spine-cookbook
+    console: https://cerebellar.si/platform
+    spine: https://github.com/cerebellar-ai/spine
+    cookbook: https://github.com/cerebellar-ai/spine-cookbook
 
 validation:
   links:
